@@ -14,6 +14,7 @@ using Asp.Versioning;
 using Scalar.AspNetCore;
 using System.Globalization;
 using System.Threading.RateLimiting;
+using System.Text.Json.Serialization;
 
 var app = BuildApp(args);
 await app.Services.GetRequiredService<MongoDbSeeder>().SeedAsync();
@@ -51,7 +52,12 @@ static void ConfigureServices(WebApplicationBuilder builder)
     services.LoadCustomTrustStoreFromEnvironment();
 
     services.AddProblemDetails();
-    services.AddControllers();
+    services.AddControllers()
+        .AddJsonOptions(options =>
+        {
+            options.JsonSerializerOptions.Converters.Add(
+                new JsonStringEnumConverter(allowIntegerValues: false));
+        });
     services.AddOpenApi("v0");
 
     services.AddApiVersioning(options =>

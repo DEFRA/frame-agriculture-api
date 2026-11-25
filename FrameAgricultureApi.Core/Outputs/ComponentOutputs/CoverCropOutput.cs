@@ -13,16 +13,6 @@ public class CoverCropOutput
     public SectorType SectorType => SectorType.Crop;
 
     /// <summary>
-    /// The crop associated with the calculation.
-    /// </summary>
-    public CropType CropType { get; set; }
-
-    /// <summary>
-    /// The cover crop associated with the calculation.
-    /// </summary>
-    public CoverCropType CoverCropType { get; set; }
-
-    /// <summary>
     /// Calculated emissions and additional nitrogen outputs.
     /// </summary>
     public CoverCropEmissions Emissions { get; set; } = new();
