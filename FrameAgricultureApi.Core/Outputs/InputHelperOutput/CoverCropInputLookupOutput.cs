@@ -19,7 +19,7 @@ public class CoverCropInputsHelper
 {
     public InputHelper N_Return { get; set; } = new()
     {
-        Unit = Units.Kilogram_N_PerHectare,
+        UnitSymbol = Units.Kilogram_N_PerHectare.Symbol,
     };
 }
 
@@ -33,7 +33,7 @@ public class CoverCropEmissionFactorsHelper
     /// </summary>
     public InputHelper IpccEf1 { get; set; } = new()
     {
-        Unit = Units.Kilogram_N2O_N_PerKilogram_N,
+        UnitSymbol = Units.Kilogram_N2O_N_PerKilogram_N.Symbol,
     };
 
     /// <summary>
@@ -41,7 +41,7 @@ public class CoverCropEmissionFactorsHelper
     /// </summary>
     public InputHelper IpccEf4 { get; set; } = new()
     {
-        Unit = Units.Kilogram_N2O_N_PerKilogram_NH3_N_And_NOx_N,
+        UnitSymbol = Units.Kilogram_N2O_N_PerKilogram_NH3_N_And_NOx_N.Symbol,
     };
 
     /// <summary>
@@ -49,7 +49,7 @@ public class CoverCropEmissionFactorsHelper
     /// </summary>
     public InputHelper IpccEf5 { get; set; } = new()
     {
-        Unit = Units.Kilogram_N2O_N_PerKilogram_N,
+        UnitSymbol = Units.Kilogram_N2O_N_PerKilogram_N.Symbol,
     };
 
     /// <summary>
@@ -57,7 +57,7 @@ public class CoverCropEmissionFactorsHelper
     /// </summary>
     public InputHelper FracLeach { get; set; } = new()
     {
-        Unit = Units.Kilogram_NO3_N_PerKilogram_N
+        UnitSymbol = Units.Kilogram_NO3_N_PerKilogram_N.Symbol
     };
 
     /// <summary>
@@ -65,7 +65,7 @@ public class CoverCropEmissionFactorsHelper
     /// </summary>
     public InputHelper NO_N_ratio { get; set; } = new()
     {
-        Unit = Units.Kilogram_NO_N_PerKilogram_N2O_N
+        UnitSymbol = Units.Kilogram_NO_N_PerKilogram_N2O_N.Symbol
     };
 
     /// <summary>
@@ -73,7 +73,7 @@ public class CoverCropEmissionFactorsHelper
     /// </summary>
     public InputHelper N2_N_ratio { get; set; } = new()
     {
-        Unit = Units.Kilogram_N2_N_PerKilogram_N2O_N
+        UnitSymbol = Units.Kilogram_N2_N_PerKilogram_N2O_N.Symbol
     };
 }
 
@@ -87,16 +87,16 @@ public class CoverCropMitigationFactorsHelper
     /// </summary>
     public InputHelper FracLeachReduction { get; set; } = new()
     {
-        Unit = Units.Proportion
+        UnitSymbol = Units.Proportion.Symbol
     };
 }
 
 /// <summary>
-/// A resolved lookup value and its unit; the symbol 1 represents a dimensionless proportion.
+/// A resolved lookup value and its generated unit symbol.
 /// </summary>
 public class InputHelper
 {
-    public Unit Unit { get; set; }
+    public string UnitSymbol { get; set; } = string.Empty;
 
     public decimal Value { get; set; }
 }
