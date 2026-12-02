@@ -1,0 +1,492 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "FrameAgricultureApi | v0",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/cover-crops/cover-crop-emissions/{coverCropType}": {
+      "get": {
+        "tags": [
+          "CoverCrops"
+        ],
+        "summary": "Returns cover crop calculation inputs and factors with their units, resolved from the lookup collections.",
+        "parameters": [
+          {
+            "name": "coverCropType",
+            "in": "path",
+            "description": "The cover crop type; 0 represents all cover crops.",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/CoverCropType"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoverCropInputLookupOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cover-crops/cover-crop-emissions": {
+      "post": {
+        "tags": [
+          "CoverCrops"
+        ],
+        "summary": "Calculates the emissions associated with the nitrogen returned to the soil from cover crops.",
+        "description": "As cover crops reduce the fraction of nitrogen leached, the core calculations returns NO3-N leached and Indirect N2O-N from NO3-N leached emission with this reduction applied.\r\nTo allow for the impact of the mitigation to be quantified, two additional outputs are included: the NO3-N leached and indirect N2O-N from NO3 leached emission without the reduction.\r\n\r\n The United Kingdom Greenhouse Gas and Ammonia Emissions Inventory for Agriculture methodology is used for the calculations.\r\n![Calculation Diagram](/images/FLEA_CoverCrops_EquationWorkflows.jpg)",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "A CoverCropInputs object that contains the crop type and cover crop type enumerators as integer values.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CoverCropRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CoverCropRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoverCropOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documentation": {
+      "get": {
+        "tags": [
+          "Documentation"
+        ],
+        "summary": "Serves the API documentation interface",
+        "operationId": "GetDocumentation",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BadRequestResult": {
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "BaseEmission": {
+        "type": "object",
+        "properties": {
+          "summarisePollutantType": {
+            "$ref": "#/components/schemas/SummarisePollutantType"
+          },
+          "summarisePathwayType": {
+            "$ref": "#/components/schemas/SummarisePathwayType"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/Unit"
+          },
+          "value": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        },
+        "description": "Base Emission class. Emission defined to have a name, units and a value."
+      },
+      "CoverCropEmission": {
+        "type": "object",
+        "properties": {
+          "summarisePollutantType": {
+            "$ref": "#/components/schemas/SummarisePollutantType"
+          },
+          "summarisePathwayType": {
+            "$ref": "#/components/schemas/SummarisePathwayType"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/Unit"
+          },
+          "value": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        },
+        "description": "A cover crop emission with pollutant, pathway, units and value metadata."
+      },
+      "CoverCropEmissionFactors": {
+        "required": [
+          "ipccEf1",
+          "ipccEf4",
+          "ipccEf5",
+          "fracLeach",
+          "n0_N_ratio",
+          "n2_N_ratio"
+        ],
+        "type": "object",
+        "properties": {
+          "ipccEf1": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Nitrous oxide emissions from nitrogen inputs",
+            "format": "double"
+          },
+          "ipccEf4": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Nitrous Oxide emissions from  atmospheric deposition of N on soils and water surfaces",
+            "format": "double"
+          },
+          "ipccEf5": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Nitrous oxide emission from N leaching and runoff",
+            "format": "double"
+          },
+          "fracLeach": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "fraction of all N that is lost through leaching and runoff",
+            "format": "double"
+          },
+          "n0_N_ratio": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "NO-N emissions as a ratio of direct nitrous oxide emissions",
+            "format": "double"
+          },
+          "n2_N_ratio": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "N2-N emissions as a ratio of direct nitrous oxide emissions",
+            "format": "double"
+          }
+        },
+        "description": "summary"
+      },
+      "CoverCropEmissionFactorsHelper": {
+        "type": "object",
+        "properties": {
+          "ipccEf1": {
+            "description": "Direct N2O-N emissions per unit of nitrogen returned.",
+            "$ref": "#/components/schemas/InputHelper"
+          },
+          "ipccEf4": {
+            "description": "Indirect N2O-N emissions per unit of volatilised nitrogen.",
+            "$ref": "#/components/schemas/InputHelper"
+          },
+          "ipccEf5": {
+            "description": "Indirect N2O-N emissions per unit of nitrogen leached or lost in runoff.",
+            "$ref": "#/components/schemas/InputHelper"
+          },
+          "fracLeach": {
+            "description": "Fraction of nitrogen lost through leaching and runoff.",
+            "$ref": "#/components/schemas/InputHelper"
+          },
+          "nO_N_ratio": {
+            "description": "NO-N emissions relative to direct N2O-N emissions.",
+            "$ref": "#/components/schemas/InputHelper"
+          },
+          "n2_N_ratio": {
+            "description": "N2-N emissions relative to direct N2O-N emissions.",
+            "$ref": "#/components/schemas/InputHelper"
+          }
+        },
+        "description": "Emission factors and ratios used to calculate cover crop emissions."
+      },
+      "CoverCropEmissions": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "description": "Nitrogen returned by cover crops, measured in kilograms of nitrogen.\r\nThis is an input to the emission calculations rather than a pollutant emission.",
+            "$ref": "#/components/schemas/CoverCropEmission"
+          },
+          "unmitigated_NO3_N_Leached": {
+            "$ref": "#/components/schemas/BaseEmission"
+          },
+          "direct_N2O_N": {
+            "description": "Direct N2O-N, measured as nitrogen in kilograms per hectare.",
+            "$ref": "#/components/schemas/BaseEmission"
+          },
+          "indirect_N2O_N_Leached": {
+            "description": "Indirect N2O-N (leached), measured as nitrogen in kilograms per hectare.",
+            "$ref": "#/components/schemas/BaseEmission"
+          },
+          "indirect_N2O_N_Redeposition": {
+            "description": "Indirect N2O-N (Redeposition), measured as nitrogen in kilograms per hectare.",
+            "$ref": "#/components/schemas/BaseEmission"
+          },
+          "mitigated_NO3_N_Leached": {
+            "description": "Direct NO3-N (leached), measured as nitrogen in kilograms per hectare.",
+            "$ref": "#/components/schemas/BaseEmission"
+          },
+          "direct_NO_N": {
+            "description": "Direct NO-N, measured as nitrogen in kilograms per hectare.",
+            "$ref": "#/components/schemas/BaseEmission"
+          },
+          "direct_N2_N": {
+            "description": "Direct N2-N, measured as nitrogen in kilograms per hectare.",
+            "$ref": "#/components/schemas/BaseEmission"
+          }
+        },
+        "description": "Core emissions and additional nitrogen outputs from cover crop calculations."
+      },
+      "CoverCropInputLookupOutput": {
+        "type": "object",
+        "properties": {
+          "coverCropInputsHelper": {
+            "$ref": "#/components/schemas/CoverCropInputsHelper"
+          },
+          "coverCropEmissionFactorsHelper": {
+            "$ref": "#/components/schemas/CoverCropEmissionFactorsHelper"
+          },
+          "coverCropMitigationFactorsHelper": {
+            "$ref": "#/components/schemas/CoverCropMitigationFactorsHelper"
+          }
+        },
+        "description": "Cover crop lookup inputs, emission factors and mitigation factors with their units."
+      },
+      "CoverCropInputs": {
+        "required": [
+          "nReturn"
+        ],
+        "type": "object",
+        "properties": {
+          "nReturn": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Additional nitrogen returned to soil from cover crop residues",
+            "format": "double"
+          }
+        },
+        "description": "summary"
+      },
+      "CoverCropInputsHelper": {
+        "type": "object",
+        "properties": {
+          "n_Return": {
+            "$ref": "#/components/schemas/InputHelper"
+          }
+        },
+        "description": "Additional nitrogen returned to soil from cover crop residues."
+      },
+      "CoverCropMitigationFactors": {
+        "required": [
+          "fracLeachReduction"
+        ],
+        "type": "object",
+        "properties": {
+          "fracLeachReduction": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Proportional reduction in default FRAC LEACH",
+            "format": "double"
+          }
+        },
+        "description": "summary"
+      },
+      "CoverCropMitigationFactorsHelper": {
+        "type": "object",
+        "properties": {
+          "fracLeachReduction": {
+            "description": "Proportional reduction in the default leaching fraction, expressed from zero to one.",
+            "$ref": "#/components/schemas/InputHelper"
+          }
+        },
+        "description": "Mitigation factors applied to cover crop emissions."
+      },
+      "CoverCropOutput": {
+        "type": "object",
+        "properties": {
+          "sectorType": {
+            "description": "The agricultural sector associated with cover crops.",
+            "$ref": "#/components/schemas/SectorType"
+          },
+          "emissions": {
+            "description": "Calculated emissions and additional nitrogen outputs.",
+            "$ref": "#/components/schemas/CoverCropEmissions"
+          }
+        },
+        "description": "Crop cultivation outputs from cover crop emission calculations."
+      },
+      "CoverCropRequest": {
+        "type": "object",
+        "properties": {
+          "coverCropInputs": {
+            "$ref": "#/components/schemas/CoverCropInputs"
+          },
+          "coverCropEmissionFactors": {
+            "$ref": "#/components/schemas/CoverCropEmissionFactors"
+          },
+          "coverCropMitigationFactors": {
+            "$ref": "#/components/schemas/CoverCropMitigationFactors"
+          }
+        },
+        "description": "Inputs for calculation of emissions from cover crop use"
+      },
+      "CoverCropType": {
+        "type": "integer",
+        "description": "Cover crop type enumerator"
+      },
+      "InputHelper": {
+        "type": "object",
+        "properties": {
+          "unitSymbol": {
+            "type": "string"
+          },
+          "value": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        },
+        "description": "A resolved lookup value and its generated unit symbol."
+      },
+      "SectorType": {
+        "type": "integer",
+        "description": "Agricultural Sector."
+      },
+      "SummarisePathwayType": {
+        "type": "integer",
+        "description": "Pollutant Emissions Pathway."
+      },
+      "SummarisePollutantType": {
+        "type": "integer",
+        "description": "Pollutant Type."
+      },
+      "Unit": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Component symbols grouped by exponent sign, with physical symbols first in each group."
+          },
+          "multipleToBaseFactor": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Conversion factor copied from the physical unit at construction.",
+            "format": "double"
+          }
+        },
+        "description": "A unit combining physical and chemical components."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "CoverCrops"
+    },
+    {
+      "name": "Error"
+    },
+    {
+      "name": "Documentation"
+    }
+  ]
+}

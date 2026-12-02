@@ -94,7 +94,20 @@ dotnet run --project FrameAgricultureApi --launch-profile FrameAgricultureApi
 ```
 
 In Development, open [Scalar](http://localhost:8085/scalar) to browse and try the API.
-The generated OpenAPI document is available at [openapi/v1.json](http://localhost:8085/openapi/v1.json).
+The generated OpenAPI document is available at [openapi/v0.json](http://localhost:8085/openapi/v0.json).
+
+### OpenAPI specification
+
+The generated specification is saved in [openapi/FrameAgricultureApi_v0.json](openapi/FrameAgricultureApi_v0.json) and regenerated
+when the API project builds, using ASP.NET Core's build-time OpenAPI generator:
+
+```bash
+dotnet build FrameAgricultureApi
+```
+
+Document generation runs the application's startup code, including MongoDB seeding,
+so MongoDB must be available. Include the updated specification with commits that
+change the API endpoints or models.
 
 ### Rate limiting
 
