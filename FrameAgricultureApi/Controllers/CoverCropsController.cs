@@ -32,7 +32,7 @@ namespace FrameAgricultureApi.Controllers
         [Produces(MediaTypeNames.Application.Json)]
         [ProducesResponseType(typeof(CoverCropInputLookupOutput), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(string), StatusCodes.Status400BadRequest)]
-        [HttpGet("cover-crop-emissions-input-helper/{coverCropType}")]
+        [HttpGet("emissions-input-helper/{coverCropType}")]
         [ApiVersion(0.0)]
         public IActionResult CoverCropEmissionsFromLookup([FromRoute] CoverCropType coverCropType)
         {
@@ -68,7 +68,7 @@ namespace FrameAgricultureApi.Controllers
         [Produces(MediaTypeNames.Application.Json)]
         [ProducesResponseType(typeof(CoverCropOutput), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(BadRequestResult), StatusCodes.Status400BadRequest)]
-        [HttpPost("cover-crop-emissions")]
+        [HttpPost("calculate-emissions")]
         [ApiVersion(0.0)]
         public IActionResult CoverCropEmissions([FromBody] CoverCropRequest jsonInputObject)
         {

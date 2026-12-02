@@ -5,7 +5,7 @@
     "version": "1.0.0"
   },
   "paths": {
-    "/api/cover-crops/cover-crop-emissions-input-helper/{coverCropType}": {
+    "/api/cover-crops/emissions-input-helper/{coverCropType}": {
       "get": {
         "tags": [
           "CoverCrops"
@@ -54,7 +54,7 @@
         }
       }
     },
-    "/api/cover-crops/cover-crop-emissions": {
+    "/api/cover-crops/calculate-emissions": {
       "post": {
         "tags": [
           "CoverCrops"

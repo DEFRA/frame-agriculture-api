@@ -1,13 +1,13 @@
 @baseUrl = http://localhost:8085
 
 ### Get cover crop lookup values and units (0 = All)
-GET {{baseUrl}}/api/cover-crops/cover-crop-emissions-input-helper/0?api-version=0.0
+GET {{baseUrl}}/api/cover-crops/emissions-input-helper/0?api-version=0.0
 Accept: application/json
 
 ### Calculate cover crop emissions
 # The current calculator expects EF1, EF4, EF5, leaching and reduction as percentages.
 # NO-N and N2-N ratios are proportions. n0_N_ratio is the model's JSON property name.
-POST {{baseUrl}}/api/cover-crops/cover-crop-emissions?api-version=0.0
+POST {{baseUrl}}/api/cover-crops/calculate-emissions?api-version=0.0
 Content-Type: application/json
 Accept: application/json
 
