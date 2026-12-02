@@ -105,9 +105,9 @@ when the API project builds, using ASP.NET Core's build-time OpenAPI generator:
 dotnet build FrameAgricultureApi
 ```
 
-Document generation runs the application's startup code, including MongoDB seeding,
-so MongoDB must be available. Include the updated specification with commits that
-change the API endpoints or models.
+MongoDB seeding is skipped during document generation, so MongoDB is not required
+for builds. Normal application startup still seeds MongoDB. Include the updated
+specification with commits that change the API endpoints or models.
 
 ### Rate limiting
 

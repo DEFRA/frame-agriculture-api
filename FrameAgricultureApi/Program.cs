@@ -15,9 +15,14 @@ using Scalar.AspNetCore;
 using System.Globalization;
 using System.Threading.RateLimiting;
 using System.Text.Json.Serialization;
+using System.Reflection;
 
 var app = BuildApp(args);
-await app.Services.GetRequiredService<MongoDbSeeder>().SeedAsync();
+// Build-time OpenAPI generation needs endpoint metadata without seeding MongoDB.
+if (Assembly.GetEntryAssembly()?.GetName().Name != "GetDocument.Insider")
+{
+    await app.Services.GetRequiredService<MongoDbSeeder>().SeedAsync();
+}
 await app.RunAsync();
 
 [ExcludeFromCodeCoverage]
