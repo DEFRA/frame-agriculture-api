@@ -10,40 +10,40 @@ public static class GenericEquations
     /// <summary>
     /// Calculates a decimal emission using a percentage factor and percentage uncertainty.
     /// </summary>
-    public static decimal Emission_PercentageEF(decimal source, decimal EF, decimal Uncertainty = CalculationConstants.FullPercentage)
+    public static decimal EmissionPercentageFactor(decimal source, decimal emissionFactor, decimal uncertainty = CalculationConstants.FullPercentage)
     {
-        return source * (EF * CalculationConstants.PercentageToProportion) * (Uncertainty * CalculationConstants.PercentageToProportion);
+        return source * (emissionFactor * CalculationConstants.PercentageToProportion) * (uncertainty * CalculationConstants.PercentageToProportion);
     }
 
     /// <summary>
     /// Calculates a decimal emission using a proportional factor and percentage uncertainty.
     /// </summary>
-    public static decimal Emission_ProportionEF(decimal source, decimal EF, decimal Uncertainty = CalculationConstants.FullPercentage)
+    public static decimal EmissionProportionFactor(decimal source, decimal emissionFactor, decimal uncertainty = CalculationConstants.FullPercentage)
     {
-        return source * EF * (Uncertainty * CalculationConstants.PercentageToProportion);
+        return source * emissionFactor * (uncertainty * CalculationConstants.PercentageToProportion);
     }
 
     /// <summary>
     /// Generic Emission Equation
     /// </summary>
     /// <param name="source">Amount of source (N, Carbon, etc) from which to calculate emission (kg)</param>
-    /// <param name="EF">Emission factor as a percentage</param>
-    /// <param name="Uncertainty">Uncertainty associated with emissions as a percentage</param>
+    /// <param name="emissionFactor">Emission factor as a percentage</param>
+    /// <param name="uncertainty">Uncertainty associated with emissions as a percentage</param>
     /// <returns>kg (N2O-N, NH4, CH4, etc) emitted</returns>
-    public static double Emission_PercentageEF(double source, double EF, double Uncertainty = (double)CalculationConstants.FullPercentage)
+    public static double EmissionPercentageFactor(double source, double emissionFactor, double uncertainty = (double)CalculationConstants.FullPercentage)
     {
-        return source * (EF * (double)CalculationConstants.PercentageToProportion) * (Uncertainty * (double)CalculationConstants.PercentageToProportion);
+        return source * (emissionFactor * (double)CalculationConstants.PercentageToProportion) * (uncertainty * (double)CalculationConstants.PercentageToProportion);
     }
     /// <summary>
     /// Generic Emission Equation
     /// </summary>
     /// <param name="source">Amount of source (N, Carbon, etc) from which to calculate emission (kg)</param>
-    /// <param name="EF">Emission factor as a proportion</param>
-    /// <param name="Uncertainty">Uncertainty associated with emissions as a percentage</param>
+    /// <param name="emissionFactor">Emission factor as a proportion</param>
+    /// <param name="uncertainty">Uncertainty associated with emissions as a percentage</param>
     /// <returns>kg (N2O-N, NH4, CH4, etc) emitted</returns>
-    public static double Emission_ProportionEF(double source, double EF, double Uncertainty = (double)CalculationConstants.FullPercentage)
+    public static double EmissionProportionFactor(double source, double emissionFactor, double uncertainty = (double)CalculationConstants.FullPercentage)
     {
-        return source * EF * (Uncertainty * (double)CalculationConstants.PercentageToProportion);
+        return source * emissionFactor * (uncertainty * (double)CalculationConstants.PercentageToProportion);
     }
 
     /// <summary>
@@ -56,24 +56,24 @@ public static class GenericEquations
     /// <summary>
     /// Equation to calculate Y for simple regression line Y = mX + C
     /// </summary>
-    /// <param name="C">the intercept or constant for the line</param>
+    /// <param name="c">the intercept or constant for the line</param>
     /// <param name="m">the gradient or slope of the line</param>
-    /// <param name="X">the X value or variable value</param>
+    /// <param name="x">the X value or variable value</param>
     /// <returns></returns>
-    public static double SimpleLinear(double C, double m, double X)
+    public static double SimpleLinear(double c, double m, double x)
     {
-        return ((m * X) + C);
+        return ((m * x) + c);
     }
     /// <summary>
     /// Equation to calculate methane emission from manure management
     /// </summary>
     /// <param name="volatileSolids">Volatile solids (kg) in excreta/manure deposited in the unit time</param>
-    /// <param name="B0">Methane potential of excreta or manure (m3 per kg VS)</param>
-    /// <param name="CH4_ConversionFactor">Methane conversion factor for excreta or manure</param>
+    /// <param name="b0">Methane potential of excreta or manure (m3 per kg VS)</param>
+    /// <param name="conversionFactor_CH4">Methane conversion factor for excreta or manure</param>
     /// <param name="m3ToKg">Conversion factor to convert m3 to kg</param>
     /// <returns>Methane emission (CH4) in kg per unit time</returns>
-    public static double ManureManagement_CH4(double volatileSolids, double B0, double CH4_ConversionFactor, double m3ToKg)
+    public static double ManureManagement_CH4(double volatileSolids, double b0, double conversionFactor_CH4, double m3ToKg)
     {
-        return volatileSolids * B0 * CH4_ConversionFactor * m3ToKg * (double)CalculationConstants.PercentageToProportion;
+        return volatileSolids * b0 * conversionFactor_CH4 * m3ToKg * (double)CalculationConstants.PercentageToProportion;
     }
 }
