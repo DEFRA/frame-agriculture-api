@@ -1,5 +1,6 @@
 using System;
 using System.Reflection;
+using FrameAgricultureApi.Core.Constants;
 
 namespace FrameAgricultureApi.Generic;
 
@@ -8,26 +9,6 @@ namespace FrameAgricultureApi.Generic;
 /// </summary>
 public static class HelperFunctions
 {
-    /// <summary>
-    /// Constant for number of days in a week
-    /// </summary>
-    public static readonly double DaysPerWeek = 7.0;
-    /// <summary>
-    /// Constant for months in year
-    /// </summary>
-    public static double MonthsInYear = 12.0;
-    /// <summary>
-    /// Days in year constant
-    /// </summary>
-    public static readonly double Days_per_year = 365.0;
-    /// <summary>
-    /// Constant multiplier to convert from percentage to proportion
-    /// </summary>
-    public static readonly double Percent_to_Proportion = 0.01;
-    /// <summary>
-    /// Constant multiplier to convert tonnes to kg
-    /// </summary>
-    public static readonly double tonnesToKg = 1000.0;
     /// <summary>
     /// Creates mitigation method lst from nullable array input
     /// </summary>
@@ -95,7 +76,7 @@ public static class HelperFunctions
     /// <returns>Converted value</returns>
     public static double DailyToMonthlyConverter(double input)
     {
-        return input * 365.0 / 12.0;
+        return input * CalculationConstants.DaysPerYear / CalculationConstants.MonthsPerYear;
     }
 
     /// <summary>
@@ -105,6 +86,6 @@ public static class HelperFunctions
     /// <returns>Converted value</returns>
     public static double DailyToAnnualConverter(double input)
     {
-        return input * 365.0;
+        return input * CalculationConstants.DaysPerYear;
     }
 }

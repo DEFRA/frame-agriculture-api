@@ -1,4 +1,4 @@
-using System;
+using FrameAgricultureApi.Core.Constants;
 
 namespace FrameAgricultureApi.Generic;
 
@@ -10,17 +10,17 @@ public static class GenericEquations
     /// <summary>
     /// Calculates a decimal emission using a percentage factor and percentage uncertainty.
     /// </summary>
-    public static decimal Emission_PercentageEF(decimal source, decimal EF, decimal Uncertainty = 100m)
+    public static decimal Emission_PercentageEF(decimal source, decimal EF, decimal Uncertainty = CalculationConstants.FullPercentage)
     {
-        return source * (EF * 0.01m) * (Uncertainty * 0.01m);
+        return source * (EF * CalculationConstants.PercentageToProportion) * (Uncertainty * CalculationConstants.PercentageToProportion);
     }
 
     /// <summary>
     /// Calculates a decimal emission using a proportional factor and percentage uncertainty.
     /// </summary>
-    public static decimal Emission_ProportionEF(decimal source, decimal EF, decimal Uncertainty = 100m)
+    public static decimal Emission_ProportionEF(decimal source, decimal EF, decimal Uncertainty = CalculationConstants.FullPercentage)
     {
-        return source * EF * (Uncertainty * 0.01m);
+        return source * EF * (Uncertainty * CalculationConstants.PercentageToProportion);
     }
 
     /// <summary>
@@ -30,9 +30,9 @@ public static class GenericEquations
     /// <param name="EF">Emission factor as a percentage</param>
     /// <param name="Uncertainty">Uncertainty associated with emissions as a percentage</param>
     /// <returns>kg (N2O-N, NH4, CH4, etc) emitted</returns>
-    public static double Emission_PercentageEF(double source, double EF, double Uncertainty = 100.0)
+    public static double Emission_PercentageEF(double source, double EF, double Uncertainty = (double)CalculationConstants.FullPercentage)
     {
-        return source * (EF * HelperFunctions.Percent_to_Proportion) * (Uncertainty * HelperFunctions.Percent_to_Proportion);
+        return source * (EF * (double)CalculationConstants.PercentageToProportion) * (Uncertainty * (double)CalculationConstants.PercentageToProportion);
     }
     /// <summary>
     /// Generic Emission Equation
@@ -41,9 +41,9 @@ public static class GenericEquations
     /// <param name="EF">Emission factor as a proportion</param>
     /// <param name="Uncertainty">Uncertainty associated with emissions as a percentage</param>
     /// <returns>kg (N2O-N, NH4, CH4, etc) emitted</returns>
-    public static double Emission_ProportionEF(double source, double EF, double Uncertainty = 100.0)
+    public static double Emission_ProportionEF(double source, double EF, double Uncertainty = (double)CalculationConstants.FullPercentage)
     {
-        return source * EF * (Uncertainty * HelperFunctions.Percent_to_Proportion);
+        return source * EF * (Uncertainty * (double)CalculationConstants.PercentageToProportion);
     }
 
     /// <summary>
@@ -74,6 +74,6 @@ public static class GenericEquations
     /// <returns>Methane emission (CH4) in kg per unit time</returns>
     public static double ManureManagement_CH4(double volatileSolids, double B0, double CH4_ConversionFactor, double m3ToKg)
     {
-        return volatileSolids * B0 * CH4_ConversionFactor * m3ToKg * HelperFunctions.Percent_to_Proportion;
+        return volatileSolids * B0 * CH4_ConversionFactor * m3ToKg * (double)CalculationConstants.PercentageToProportion;
     }
 }

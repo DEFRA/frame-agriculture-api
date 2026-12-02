@@ -30,7 +30,7 @@ public static class PhysicalUnits
             }
         ])
     {
-        MultipleToBaseFactor = 0.0001m
+        MultipleToBaseFactor = UnitConversionConstants.SquareMetresToHectares
     };
 
     public static PhysicalUnit KilogramPerKilogram { get; } = new(
