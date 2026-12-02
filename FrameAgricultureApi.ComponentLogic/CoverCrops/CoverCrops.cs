@@ -1,3 +1,4 @@
+using FrameAgricultureApi.ComponentLogic.CoverCrops;
 using FrameAgricultureApi.Core.Outputs;
 using FrameAgricultureApi.Generic;
 
@@ -14,7 +15,7 @@ public class CoverCrops
 
         var N_Return = coverCropRequest.CoverCropInputs.N_Return;
         var factors = coverCropRequest.CoverCropEmissionFactors;
-        var adjustedFracLeach = factors.FracLeach * ((100m - coverCropRequest.CoverCropMitigationFactors.FracLeachReduction) * 0.01m);
+        var adjustedFracLeach = CoverCropFunction.CalculateAdjustedFractionLeach(factors.FracLeach, coverCropRequest.CoverCropMitigationFactors.FracLeachReduction);
         var direct_N2O_N = GenericEquations.Emission_PercentageEF(N_Return, factors.IpccEf1);
         var direct_NO3_N_Leached = GenericEquations.Emission_PercentageEF(N_Return, adjustedFracLeach);
         var direct_NO_N = GenericEquations.Emission_ProportionEF(direct_N2O_N, factors.NO_N_ratio);
