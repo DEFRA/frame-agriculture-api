@@ -32,7 +32,7 @@ namespace FrameAgricultureApi.Controllers
         [Produces(MediaTypeNames.Application.Json)]
         [ProducesResponseType(typeof(CoverCropInputLookupOutput), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(string), StatusCodes.Status400BadRequest)]
-        [HttpGet("cover-crop-emissions/{coverCropType}")]
+        [HttpGet("cover-crop-emissions-input-helper/{coverCropType}")]
         [ApiVersion(0.0)]
         public IActionResult CoverCropEmissionsFromLookup([FromRoute] CoverCropType coverCropType)
         {
