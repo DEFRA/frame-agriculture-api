@@ -154,18 +154,5 @@ public class FertiliserApplicationMitigatedEmissionsFertiliserRequestMitigationF
     /// </summary>
     [Required]
     [JsonPropertyName("factorNitrousOxide")]
-    public required decimal Factor_N2O { get; set; }
-
-    /// <summary>
-    /// Final direct ammonia multiplier from CalculateMitigation: 1 means no reduction; 0.8 means a 20% reduction.
-    /// </summary>
-    [Required]
-    [JsonPropertyName("factorAmmonia")]
-    public required decimal Factor_NH3 { get; set; }
-
-    /// <summary>
-    /// Final nitrate leaching multiplier from CalculateMitigation: 1 means no reduction; 0.8 means a 20% reduction.
-    /// </summary>
-    [Required]
-    public required decimal FactorLeaching { get; set; }
+    public required decimal AmmoniaReduction { get; set; }
 }

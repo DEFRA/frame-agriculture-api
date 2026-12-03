@@ -10,6 +10,21 @@ namespace FrameAgricultureApi.ComponentLogic.FertiliserApplication;
 /// </summary>
 public static class FertiliserEquations
 {
+    /// <summary>
+    /// Returns the combined fertiliser mitigation multipliers for the selected methods and lookup identifiers.
+    /// </summary>
+    /// <param name="mitigationMethods">Selected mitigation method identifiers.</param>
+    /// <param name="component">Component lookup identifier.</param>
+    /// <param name="source">Fertiliser source lookup identifier.</param>
+    /// <param name="state">Organic matter state lookup identifier.</param>
+    /// <param name="organicMatterType">Organic matter type lookup identifier.</param>
+    /// <returns>Combined N2O, NH3 and leaching multipliers.</returns>
+    public static FertiliserApplicationMitigatedEmissionsFertiliserRequestMitigationFactors CalculateMitigationMethodMultiplier(
+        List<int> mitigationMethods, int component, int source, int state, int organicMatterType)
+    {
+        throw new NotImplementedException();
+    }
+
     /// <summary>Calculates kg NO3-N leached using a percentage leaching factor.</summary>
     public static decimal NO3_N_Leached(decimal rate_N, decimal fracLeach)
     {
