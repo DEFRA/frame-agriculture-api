@@ -76,7 +76,7 @@ static void ConfigureServices(WebApplicationBuilder builder)
     });
 
     services.AddHttpContextAccessor();
-    services.AddScoped<CoverCrops>();
+    services.AddScoped<CoverCropsComponent>();
     services.AddScoped<CoverCropInputLookup>();
 
     ConfigureHeaderPropagation(services, configuration);

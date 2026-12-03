@@ -45,7 +45,7 @@ public class CoverCropTests
                 FracLeachReduction = 45m
             }
         };
-        var component = new CoverCrops();
+        var component = new CoverCropsComponent();
 
         var actualEmissions = component.CoverCropEmissions(request);
 

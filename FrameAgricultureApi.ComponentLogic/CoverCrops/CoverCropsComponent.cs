@@ -7,7 +7,7 @@ namespace FrameAgricultureApi.ComponentLogic.CoverCropComponent;
 /// <summary>
 /// Calculates emissions from cover crops.
 /// </summary>
-public class CoverCrops
+public class CoverCropsComponent
 {
     public CoverCropEmissions CoverCropEmissions(CoverCropRequest coverCropRequest)
     {
