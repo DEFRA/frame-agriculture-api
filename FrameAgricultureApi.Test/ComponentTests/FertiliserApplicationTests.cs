@@ -34,7 +34,7 @@ public class FertiliserApplicationTests
                 Indirect_N2O_N_Leached = { Value = 0.45m },
                 Indirect_N2O_N_Redeposition = { Value = 0.521109m },
                 Mitigated_NO3_N_Leached = { Value = 60m },
-                CH4N2O_N_Applied = { Value = 200m }
+                N_Applied = { Value = 200m }
             }
         },
         // Legacy scenario: NH4NO3, grid 402.
@@ -53,7 +53,7 @@ public class FertiliserApplicationTests
                 Indirect_N2O_N_Leached = { Value = 0.54m },
                 Indirect_N2O_N_Redeposition = { Value = 0.093214m },
                 Mitigated_NO3_N_Leached = { Value = 72m },
-                NH4NO3_N_Applied = { Value = 240m }
+                N_Applied = { Value = 240m }
             }
         },
         // Legacy scenario: AS/DAP, grid 5193.
@@ -72,7 +72,7 @@ public class FertiliserApplicationTests
                 Indirect_N2O_N_Leached = { Value = 1.4625m },
                 Indirect_N2O_N_Redeposition = { Value = 1.492033m },
                 Mitigated_NO3_N_Leached = { Value = 195m },
-                AS_DAP_N_Applied = { Value = 650m }
+                N_Applied = { Value = 650m }
             }
         }
     };
@@ -100,7 +100,7 @@ public class FertiliserApplicationTests
                 Indirect_N2O_N_Leached = { Value = 0.2475m },
                 Indirect_N2O_N_Redeposition = { Value = 0.520626m },
                 Mitigated_NO3_N_Leached = { Value = 33m },
-                CH4N2O_N_Applied = { Value = 200m }
+                N_Applied = { Value = 200m }
             }
         },
         // Legacy scenario: CH4N2O, grid 402, methods 1 and 2 (method 2 has zero reductions).
@@ -120,7 +120,7 @@ public class FertiliserApplicationTests
                 Indirect_N2O_N_Leached = { Value = 0.297m },
                 Indirect_N2O_N_Redeposition = { Value = 0.825435m },
                 Mitigated_NO3_N_Leached = { Value = 39.6m },
-                CH4N2O_N_Applied = { Value = 240m }
+                N_Applied = { Value = 240m }
             }
         },
         // Legacy scenario: UAN, grid 863, methods 1 and 3 (45% leaching and 44% NH3 reductions).
@@ -140,7 +140,7 @@ public class FertiliserApplicationTests
                 Indirect_N2O_N_Leached = { Value = 0.804375m },
                 Indirect_N2O_N_Redeposition = { Value = 0.452999m },
                 Mitigated_NO3_N_Leached = { Value = 107.25m },
-                UAN_N_Applied = { Value = 650m }
+                N_Applied = { Value = 650m }
             }
         },
         // Legacy scenario: UAN, grid 863, methods 1, 2 and 3 (method 2 has zero reductions).
@@ -160,7 +160,7 @@ public class FertiliserApplicationTests
                 Indirect_N2O_N_Leached = { Value = 0.804375m },
                 Indirect_N2O_N_Redeposition = { Value = 0.452999m },
                 Mitigated_NO3_N_Leached = { Value = 107.25m },
-                UAN_N_Applied = { Value = 650m }
+                N_Applied = { Value = 650m }
             }
         },
         // Legacy scenario: CAN, grid 6157, method 4 (80% NH3 reduction).
@@ -180,7 +180,7 @@ public class FertiliserApplicationTests
                 Indirect_N2O_N_Leached = { Value = 1.035m },
                 Indirect_N2O_N_Redeposition = { Value = 0.709729m },
                 Mitigated_NO3_N_Leached = { Value = 138m },
-                CAN_N_Applied = { Value = 460m }
+                N_Applied = { Value = 460m }
             }
         }
     };
@@ -316,12 +316,7 @@ public class FertiliserApplicationTests
             () => AssertEmissionEqual(expected.Indirect_N2O_N_Leached.Value, actual.Indirect_N2O_N_Leached.Value),
             () => AssertEmissionEqual(expected.Indirect_N2O_N_Redeposition.Value, actual.Indirect_N2O_N_Redeposition.Value),
             () => AssertEmissionEqual(expected.Mitigated_NO3_N_Leached.Value, actual.Mitigated_NO3_N_Leached.Value),
-            () => AssertEmissionEqual(expected.CH4N2O_N_Applied.Value, actual.CH4N2O_N_Applied.Value),
-            () => AssertEmissionEqual(expected.NH4NO3_N_Applied.Value, actual.NH4NO3_N_Applied.Value),
-            () => AssertEmissionEqual(expected.CAN_N_Applied.Value, actual.CAN_N_Applied.Value),
-            () => AssertEmissionEqual(expected.UAN_N_Applied.Value, actual.UAN_N_Applied.Value),
-            () => AssertEmissionEqual(expected.AS_DAP_N_Applied.Value, actual.AS_DAP_N_Applied.Value),
-            () => AssertEmissionEqual(expected.OtherFertilisers_N_Applied.Value, actual.OtherFertilisers_N_Applied.Value));
+            () => AssertEmissionEqual(expected.N_Applied.Value, actual.N_Applied.Value));
     }
 
     private static void AssertEmissionEqual(decimal expected, decimal actual)
