@@ -45,7 +45,7 @@ public class FertiliserEquationsTests
     [MemberData(nameof(Base_NH3_EmissionFactorCases))]
     public void Base_NH3_EmissionFactor_AllOutputsCorrect(FertiliserType fertiliser, decimal expectedResult)
     {
-        var actualResult = FertiliserEquations.Base_NH3_EmissionFactor(fertiliser, FertiliserTestParameters.Create_NH3());
+        var actualResult = FertiliserEquations.Base_NH3_EmissionFactor(fertiliser);
 
         Assert.Equal(expectedResult, actualResult);
     }
@@ -64,7 +64,7 @@ public class FertiliserEquationsTests
     [MemberData(nameof(NH3_EmissionFactorRateModificationCases))]
     public void NH3_EmissionFactorRateModification_AllOutputsCorrect(decimal rate_N, decimal current_NH3_EmissionFactor, decimal expectedResult)
     {
-        var actualResult = FertiliserEquations.NH3_EmissionFactorRateModification(rate_N, current_NH3_EmissionFactor, FertiliserTestParameters.Create_NH3());
+        var actualResult = FertiliserEquations.NH3_EmissionFactorRateModification(rate_N, current_NH3_EmissionFactor);
 
         Assert.Equal(expectedResult, actualResult, 2);
     }
@@ -81,7 +81,7 @@ public class FertiliserEquationsTests
     [MemberData(nameof(NH3_EmissionFactorRainfallEventModificationCases))]
     public void NH3_EmissionFactorRainfallEventModification_AllOutputsCorrect(decimal[] rainfallEventProbabilities, decimal current_NH3_EmissionFactor, decimal expectedResult)
     {
-        var actualResult = FertiliserEquations.NH3_EmissionFactorRainfallEventModification(rainfallEventProbabilities, current_NH3_EmissionFactor, FertiliserTestParameters.Create_NH3());
+        var actualResult = FertiliserEquations.NH3_EmissionFactorRainfallEventModification(rainfallEventProbabilities, current_NH3_EmissionFactor);
 
         Assert.Equal(expectedResult, actualResult, 5);
     }
@@ -97,7 +97,7 @@ public class FertiliserEquationsTests
     [MemberData(nameof(NH3_EmissionFactorTemperatureModificationCases))]
     public void NH3_EmissionFactorTemperatureModification_AllOutputsCorrect(decimal current_NH3_EmissionFactor, decimal temperatureMonth, decimal expectedResult)
     {
-        var actualResult = FertiliserEquations.NH3_EmissionFactorTemperatureModification(current_NH3_EmissionFactor, temperatureMonth, FertiliserTestParameters.Create_NH3());
+        var actualResult = FertiliserEquations.NH3_EmissionFactorTemperatureModification(current_NH3_EmissionFactor, temperatureMonth);
 
         Assert.Equal(expectedResult, actualResult, 5);
     }
@@ -114,7 +114,7 @@ public class FertiliserEquationsTests
     [MemberData(nameof(NH3_EmissionFactorSoilModificationCases))]
     public void NH3_EmissionFactorSoilModification_AllOutputsCorrect(decimal current_NH3_EmissionFactor, bool acidic, FertiliserType fertiliser, decimal expectedResult)
     {
-        var actualResult = FertiliserEquations.NH3_EmissionFactorSoilModification(current_NH3_EmissionFactor, acidic, fertiliser, FertiliserTestParameters.Create_NH3());
+        var actualResult = FertiliserEquations.NH3_EmissionFactorSoilModification(current_NH3_EmissionFactor, acidic, fertiliser);
 
         Assert.Equal(expectedResult, actualResult, 5);
     }
@@ -132,7 +132,7 @@ public class FertiliserEquationsTests
     [MemberData(nameof(Fertiliser_NH3_EmissionCases))]
     public void Fertiliser_NH3_Emission_AllOutputsCorrect(decimal rate_N, decimal NH3_EmissionFactor, decimal NH3_ModelCoefficientUncertainty, decimal expectedResult)
     {
-        var actualResult = FertiliserEquations.Fertiliser_NH3_Emission(rate_N, NH3_EmissionFactor, NH3_ModelCoefficientUncertainty, FertiliserTestParameters.Create_NH3());
+        var actualResult = FertiliserEquations.Fertiliser_NH3_Emission(rate_N, NH3_EmissionFactor, NH3_ModelCoefficientUncertainty);
 
         Assert.Equal(expectedResult, actualResult, 5);
     }
