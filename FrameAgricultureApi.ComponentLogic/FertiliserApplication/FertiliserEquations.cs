@@ -152,25 +152,3 @@ public static class FertiliserEquations
             * CalculationConstants.PercentageToProportion * rate_N;
     }
 }
-
-
-public class MitigationConflictValidator
-{
-    private readonly HashSet<(MitigationMethod, MitigationMethod)> _conflicts = new();
-
-    private static (MitigationMethod, MitigationMethod) Normalise(MitigationMethod methodA, MitigationMethod methodB)
-    {
-        return methodA <= methodB ? (methodA, methodB) : (methodB, methodA);
-    }
-
-    public void AddConflict(MitigationMethod methodA, MitigationMethod methodB)
-    {
-        _conflicts.Add(Normalise(methodA, methodB));
-    }
-
-    public bool HasConflict(MitigationMethod methodA, MitigationMethod methodB)
-    {
-        return _conflicts.Contains(Normalise(methodA, methodB));
-    }
-
-}

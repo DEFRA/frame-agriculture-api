@@ -32,4 +32,9 @@ public class MongoService<TDocument> : IMongoService<TDocument>
     {
         return collection.Find(filterExpression).FirstOrDefault();
     }
+
+    public virtual IReadOnlyList<TDocument> Find(FilterDefinition<TDocument> filterExpression)
+    {
+        return collection.Find(filterExpression).ToList();
+    }
 }
