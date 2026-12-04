@@ -2,6 +2,7 @@ using FrameAgricultureApi.Core.Constants;
 using FrameAgricultureApi.Core.Enums;
 using FrameAgricultureApi.Core.Inputs;
 using FrameAgricultureApi.Generic;
+using MongoDB.Driver;
 
 namespace FrameAgricultureApi.ComponentLogic.FertiliserApplication;
 
@@ -150,4 +151,26 @@ public static class FertiliserEquations
             Math.Max(0m, NH3_EmissionFactor * FertiliserEquationParameters.NH3_EmissionFactorScalar))
             * CalculationConstants.PercentageToProportion * rate_N;
     }
+}
+
+
+public class MitigationConflictValidator
+{
+    private readonly HashSet<(MitigationMethod, MitigationMethod)> _conflicts = new();
+
+    private static (MitigationMethod, MitigationMethod) Normalise(MitigationMethod methodA, MitigationMethod methodB)
+    {
+        return methodA <= methodB ? (methodA, methodB) : (methodB, methodA);
+    }
+
+    public void AddConflict(MitigationMethod methodA, MitigationMethod methodB)
+    {
+        _conflicts.Add(Normalise(methodA, methodB));
+    }
+
+    public bool HasConflict(MitigationMethod methodA, MitigationMethod methodB)
+    {
+        return _conflicts.Contains(Normalise(methodA, methodB));
+    }
+
 }
