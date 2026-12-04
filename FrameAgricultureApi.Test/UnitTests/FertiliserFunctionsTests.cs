@@ -5,51 +5,45 @@ namespace FrameAgricultureApi.Test.UnitTests;
 
 /// <summary>
 /// Migrated from FLEA.Libraries.Fertiliser.Tests/unit-tests/FertiliserFunctionsTests.cs.
-/// Original cases, expected results and comparison precision are preserved.
+/// Cases without model uncertainty retain their original expected results and comparison precision.
 /// </summary>
 public class FertiliserFunctionsTests
 {
     /// <summary>Original data for Calculate_N2O_N_UreaBasedFertiliser_AllOutputsCorrect.</summary>
-    public static TheoryData<decimal, decimal, decimal> Calculate_N2O_N_UreaBasedFertiliserCases => new()
+    public static TheoryData<decimal, decimal> Calculate_N2O_N_UreaBasedFertiliserCases => new()
     {
-        { 20m, 0m, 0.072222637m },
-        { 100m, 0m, 0.384073136m },
-        { 200m, 0m, 0.831106392m },
-        { 20m, 0.5m, 0.119074998m },
-        { 100m, 0.5m, 0.633229548m },
-        { 200m, 0.5m, 1.370262787m },
+        { 20m, 0.072222637m },
+        { 100m, 0.384073136m },
+        { 200m, 0.831106392m },
     };
 
     /// <summary>Replays the original fertiliser unit test.</summary>
     [Theory]
     [MemberData(nameof(Calculate_N2O_N_UreaBasedFertiliserCases))]
-    public void Calculate_N2O_N_UreaBasedFertiliser_AllOutputsCorrect(decimal rate_N, decimal uncertainty, decimal expectedResult)
+    public void Calculate_N2O_N_UreaBasedFertiliser_AllOutputsCorrect(decimal rate_N, decimal expectedResult)
     {
-        var actualResult = FertiliserFunctions.Calculate_N2O_N_UreaBasedFertiliser(rate_N, uncertainty);
+        var actualResult = FertiliserFunctions.Calculate_N2O_N_UreaBasedFertiliser(rate_N);
 
         Assert.Equal(expectedResult, actualResult, 5);
     }
 
     /// <summary>Original data for Calculate_N2O_N_NonUreaBasedFertiliser_AllOutputsCorrect.</summary>
-    public static TheoryData<decimal, decimal, decimal, decimal> Calculate_N2O_N_NonUreaBasedFertiliserCases => new()
+    public static TheoryData<decimal, decimal, decimal> Calculate_N2O_N_NonUreaBasedFertiliserCases => new()
     {
-        { 20m, 867.08m, 0m, 0.136876559m },
-        { 100m, 867.08m, 0m, 0.76215421m },
-        { 200m, 867.08m, 0m, 1.752799457m },
-        { 20m, 991.93m, 0m, 0.16674047m },
-        { 100m, 991.93m, 0m, 0.944488584m },
-        { 200m, 991.93m, 0m, 2.222937023m },
-        { 20m, 991.93m, 0.5m, 0.274909m },
-        { 100m, 991.93m, 0.5m, 1.557198m },
-        { 200m, 991.93m, 0.5m, 3.665004m },
+        { 20m, 867.08m, 0.136876559m },
+        { 100m, 867.08m, 0.76215421m },
+        { 200m, 867.08m, 1.752799457m },
+        { 20m, 991.93m, 0.16674047m },
+        { 100m, 991.93m, 0.944488584m },
+        { 200m, 991.93m, 2.222937023m },
     };
 
     /// <summary>Replays the original fertiliser unit test.</summary>
     [Theory]
     [MemberData(nameof(Calculate_N2O_N_NonUreaBasedFertiliserCases))]
-    public void Calculate_N2O_N_NonUreaBasedFertiliser_AllOutputsCorrect(decimal rate_N, decimal annualAverageRainfall, decimal uncertainty, decimal expectedResult)
+    public void Calculate_N2O_N_NonUreaBasedFertiliser_AllOutputsCorrect(decimal rate_N, decimal annualAverageRainfall, decimal expectedResult)
     {
-        var actualResult = FertiliserFunctions.Calculate_N2O_N_NonUreaBasedFertiliser(rate_N, annualAverageRainfall, uncertainty);
+        var actualResult = FertiliserFunctions.Calculate_N2O_N_NonUreaBasedFertiliser(rate_N, annualAverageRainfall);
 
         Assert.Equal(expectedResult, actualResult, 5);
     }

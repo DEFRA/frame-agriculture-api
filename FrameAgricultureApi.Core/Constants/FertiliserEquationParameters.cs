@@ -12,7 +12,7 @@ public static class FertiliserEquationParameters
     public const decimal NH3_MaximumRate = 150m;
     /// <summary>NH3 factor for ammonium sulphate/diammonium phosphate on acidic soil.</summary>
     public const decimal NH3_AcidicSoilEmissionFactor = 1.8m;
-    /// <summary>Multiplier applied to the final NH3 factor before adding model uncertainty.</summary>
+    /// <summary>Multiplier applied to the final NH3 factor when calculating emissions.</summary>
     public const decimal NH3_EmissionFactorScalar = 0.94m;
 
     /// <summary>

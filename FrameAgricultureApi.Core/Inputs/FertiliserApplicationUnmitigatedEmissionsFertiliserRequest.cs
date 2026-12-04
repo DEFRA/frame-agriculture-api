@@ -97,20 +97,6 @@ public class FertiliserApplicationUnmitigatedEmissionsFertiliserRequestInputs
 public class FertiliserApplicationUnmitigatedEmissionsFertiliserRequestEmissionFactors
 {
     /// <summary>
-    /// Additive nitrous oxide model coefficient uncertainty, resolved from CropLookup.Uncertainty_N2ON_FertiliserModelCoefficient; not a percentage multiplier.
-    /// </summary>
-    [Required]
-    [JsonPropertyName("n2ONModelCoefficientUncertainty")]
-    public required decimal N2O_N_ModelCoefficientUncertainty { get; set; }
-
-    /// <summary>
-    /// Additive ammonia emission factor uncertainty in percentage points, resolved from CropLookup.Uncertainty_AmmoniaFertiliserModelCoefficient.
-    /// </summary>
-    [Required]
-    [JsonPropertyName("ammoniaModelCoefficientUncertainty")]
-    public required decimal NH3_ModelCoefficientUncertainty { get; set; }
-
-    /// <summary>
     /// Ratio of NO-N to direct N2O-N, resolved from CropLookup.RetrieveRatioNON.
     /// </summary>
     [Required]

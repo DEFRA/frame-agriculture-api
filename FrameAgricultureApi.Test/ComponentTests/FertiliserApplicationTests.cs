@@ -240,10 +240,6 @@ public class FertiliserApplicationTests
             },
             EmissionFactors = new FertiliserApplicationUnmitigatedEmissionsFertiliserRequestEmissionFactors
             {
-                // TODO: Replace 9999 with the missing N2O-N model coefficient uncertainty for the fertiliser type.
-                N2O_N_ModelCoefficientUncertainty = 9999m,
-                // TODO: Replace 9999 with the missing NH3 model coefficient uncertainty for the fertiliser type.
-                NH3_ModelCoefficientUncertainty = 9999m,
                 // FRAMESeparatedByLUT.Fertiliser_RatioEFs: Ratio_NON, Ratio_N2N, FracLeach, IPCCEF4, IPCCEF5.
                 NO_N_Ratio = 0.4m,
                 N2_N_Ratio = 3m,
@@ -282,10 +278,6 @@ public class FertiliserApplicationTests
             },
             EmissionFactors = new FertiliserApplicationMitigatedEmissionsFertiliserRequestEmissionFactors
             {
-                // TODO: Replace the 9999 N2O-N uncertainty placeholder created above.
-                N2O_N_ModelCoefficientUncertainty = unmitigated.EmissionFactors.N2O_N_ModelCoefficientUncertainty,
-                // TODO: Replace the 9999 NH3 uncertainty placeholder created above.
-                NH3_ModelCoefficientUncertainty = unmitigated.EmissionFactors.NH3_ModelCoefficientUncertainty,
                 NO_N_Ratio = unmitigated.EmissionFactors.NO_N_Ratio,
                 N2_N_Ratio = unmitigated.EmissionFactors.N2_N_Ratio,
                 FracLeach = unmitigated.EmissionFactors.FracLeach,

@@ -7,26 +7,25 @@ namespace FrameAgricultureApi.ComponentLogic.FertiliserApplication;
 public static class FertiliserFunctions
 {
     /// <summary>Calculates kg N2O-N from urea fertilisers after removing background emissions.</summary>
-    public static decimal Calculate_N2O_N_UreaBasedFertiliser(decimal rate_N, decimal uncertainty = 0m)
+    public static decimal Calculate_N2O_N_UreaBasedFertiliser(decimal rate_N)
     {
-        var withFertiliser = FertiliserEquations.N2O_N_Urea(rate_N, uncertainty);
-        var withoutFertiliser = FertiliserEquations.N2O_N_Urea(0m, uncertainty);
+        var withFertiliser = FertiliserEquations.N2O_N_Urea(rate_N);
+        var withoutFertiliser = FertiliserEquations.N2O_N_Urea(0m);
 
         return (withFertiliser - withoutFertiliser) * FertiliserEquationParameters.n20N_Urea_logNormalTransformScalar;
     }
 
     /// <summary>Calculates kg N2O-N from non-urea fertilisers after removing background emissions.</summary>
-    public static decimal Calculate_N2O_N_NonUreaBasedFertiliser(decimal rate_N, decimal annualAverageRainfall,
-        decimal uncertainty = 0m)
+    public static decimal Calculate_N2O_N_NonUreaBasedFertiliser(decimal rate_N, decimal annualAverageRainfall)
     {
-        var withFertiliser = FertiliserEquations.N2O_N_Other(annualAverageRainfall, rate_N, uncertainty);
-        var withoutFertiliser = FertiliserEquations.N2O_N_Other(annualAverageRainfall, 0m, uncertainty);
+        var withFertiliser = FertiliserEquations.N2O_N_Other(annualAverageRainfall, rate_N);
+        var withoutFertiliser = FertiliserEquations.N2O_N_Other(annualAverageRainfall, 0m);
 
         return (withFertiliser - withoutFertiliser) * FertiliserEquationParameters.n20N_Other_logNormalTransformScalar;
     }
 
     /// <summary>
-    /// Calculates the NH3 emission factor as a percentage of N applied, before model uncertainty.
+    /// Calculates the NH3 emission factor as a percentage of N applied.
     /// Applies rate, rainfall, temperature and soil modifiers in legacy order.
     /// </summary>
     public static decimal CalculateFertiliser_NH3_EmissionFactor(decimal rate_N, decimal temperatureMonth,

@@ -35,10 +35,10 @@ public static class FertiliserEquations
     /// Calculates kg N2O-N from the urea model, including background emissions.
     /// Evaluate at zero application rate to obtain the background value.
     /// </summary>
-    public static decimal N2O_N_Urea(decimal rate_N = 0m, decimal N2O_N_ModelCoefficientUncertainty = 0m)
+    public static decimal N2O_N_Urea(decimal rate_N = 0m)
     {
         var exponent = FertiliserEquationParameters.n2ON_Urea_Parameter_1
-            + FertiliserEquationParameters.n2ON_Urea_Parameter_2 * rate_N + N2O_N_ModelCoefficientUncertainty;
+            + FertiliserEquationParameters.n2ON_Urea_Parameter_2 * rate_N;
         return (decimal)Math.Exp((double)exponent) - FertiliserEquationParameters.n2ON_Urea_Parameter_3;
     }
 
@@ -47,15 +47,14 @@ public static class FertiliserEquations
     /// Annual rainfall is in mm and the N application rate is in kg/ha.
     /// </summary>
     public static decimal N2O_N_Other(decimal annualAverageRainfall,
-        decimal rate_N = 0m, decimal N2O_N_ModelCoefficientUncertainty = 0m)
+        decimal rate_N = 0m)
     {
         var scaledRainfall = Math.Min(annualAverageRainfall, FertiliserEquationParameters.n2ON_Other_Parameter_MaxRainfall)
             / FertiliserEquationParameters.n2ON_Other_Parameter_Divisor;
         var exponent = FertiliserEquationParameters.n2ON_Other_Parameter_1
             + FertiliserEquationParameters.n2ON_Other_Parameter_2 * scaledRainfall
             - FertiliserEquationParameters.n2ON_Other_Parameter_3 * rate_N
-            + FertiliserEquationParameters.n2ON_Other_Parameter_4 * scaledRainfall * rate_N
-            + N2O_N_ModelCoefficientUncertainty;
+            + FertiliserEquationParameters.n2ON_Other_Parameter_4 * scaledRainfall * rate_N;
         return (decimal)Math.Exp((double)exponent) - FertiliserEquationParameters.n2ON_Other_Parameter_5;
     }
 
@@ -142,14 +141,13 @@ public static class FertiliserEquations
     }
 
     /// <summary>
-    /// Calculates kg NH3-N emitted. The factor is a percentage and uncertainty is additive in percentage points.
+    /// Calculates kg NH3-N emitted. The factor is a percentage.
     /// The adjusted factor is limited to 0 to 100 percent.
     /// </summary>
-    public static decimal Fertiliser_NH3_Emission(decimal rate_N, decimal NH3_EmissionFactor,
-        decimal NH3_ModelCoefficientUncertainty)
+    public static decimal Fertiliser_NH3_Emission(decimal rate_N, decimal NH3_EmissionFactor)
     {
         return Math.Min(CalculationConstants.FullPercentage,
-            Math.Max(0m, NH3_EmissionFactor * FertiliserEquationParameters.NH3_EmissionFactorScalar + NH3_ModelCoefficientUncertainty))
+            Math.Max(0m, NH3_EmissionFactor * FertiliserEquationParameters.NH3_EmissionFactorScalar))
             * CalculationConstants.PercentageToProportion * rate_N;
     }
 }

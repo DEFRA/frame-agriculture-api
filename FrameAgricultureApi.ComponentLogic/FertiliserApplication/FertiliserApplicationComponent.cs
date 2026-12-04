@@ -41,7 +41,7 @@ public class FertiliserApplicationComponent
         var diff = Math.Abs(rateN - check);
 
         if (!(diff < 0.0001m))
-        { throw new CustomAppException("Sum of monthly applications does not match expected total N application (i.e. has an absolute difference of more than 0.0001 kg/ha) - please check input data."); }
+        { throw new Exception("Sum of monthly applications does not match expected total N application (i.e. has an absolute difference of more than 0.0001 kg/ha) - please check input data."); }
 
         //Base Emissions
         //Calculate Direct N2O-N emissions
@@ -49,8 +49,7 @@ public class FertiliserApplicationComponent
         if (request.Inputs.FertiliserType.Equals(FertiliserType.Urea) || request.Inputs.FertiliserType.Equals(FertiliserType.UreaAmmoniumNitrate))
         {
             mitigatedEmissions.Direct_N2O_N.Value = (request.Inputs.PercentageFertiliserType * CalculationConstants.PercentageToProportion) * FertiliserFunctions.Calculate_N2O_N_UreaBasedFertiliser(
-                request.Inputs.Total_N_Applied,
-                CropLookup.Uncertainty_N2ON_FertiliserModelCoefficient(fertiliserType)
+                request.Inputs.Total_N_Applied
             )
             * multiplier.Factor_N2O;
         }
@@ -58,8 +57,7 @@ public class FertiliserApplicationComponent
         {
             mitigatedEmissions.Direct_N2O_N.Value = (request.Inputs.PercentageFertiliserType * CalculationConstants.PercentageToProportion) * FertiliserFunctions.Calculate_N2O_N_NonUreaBasedFertiliser(
                 request.Inputs.Total_N_Applied,
-                PhysicalLookup.RetrieveAnnualAverageRainfall(gridSquare_ID),
-                CropLookup.Uncertainty_N2ON_FertiliserModelCoefficient(fertiliserType)
+                PhysicalLookup.RetrieveAnnualAverageRainfall(gridSquare_ID)
             )
             * multiplier.Factor_N2O;
         }
@@ -73,10 +71,10 @@ public class FertiliserApplicationComponent
             for (int i = 0; i < 12; i++)
             {
                 Month month = (Month)i;
-                double ammoniaEF = FertiliserFunctions.CalculateFertiliser_NH3_EmissionFactor(request.Inputs.FertiliserApplications[i], PhysicalLookup.RetrieveMonthlyTemperature(month, gridSquare_ID),
+                decimal ammoniaEF = FertiliserFunctions.CalculateFertiliser_NH3_EmissionFactor(request.Inputs.FertiliserApplications[i], PhysicalLookup.RetrieveMonthlyTemperature(month, gridSquare_ID),
                     acidicSoil, PhysicalLookup.RetrieveRainfallEventProbability(gridSquare_ID), request.Inputs.FertiliserType);
 
-                mitigatedEmissions.Direct_NH3_N.Value += FertiliserEquations.Fertiliser_NH3_Emission(request.Inputs.FertiliserApplications[i], ammoniaEF, CropLookup.Uncertainty_AmmoniaFertiliserModelCoefficient(fertiliserType));
+                mitigatedEmissions.Direct_NH3_N.Value += FertiliserEquations.Fertiliser_NH3_Emission(request.Inputs.FertiliserApplications[i], ammoniaEF);
             }
             mitigatedEmissions.Direct_NH3_N.Value *= multiplier.Factor_NH3;
         }

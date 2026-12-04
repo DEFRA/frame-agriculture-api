@@ -120,19 +120,19 @@ public class FertiliserEquationsTests
     }
 
     /// <summary>Original data for Fertiliser_NH3_Emission_AllOutputsCorrect.</summary>
-    public static TheoryData<decimal, decimal, decimal, decimal> Fertiliser_NH3_EmissionCases => new()
+    public static TheoryData<decimal, decimal, decimal> Fertiliser_NH3_EmissionCases => new()
     {
-        { 20m, 9.648674517m, 0m, 1.813951m },
-        { 100m, 13.13153477m, 0m, 12.34364m },
-        { 100m, 29.959119m, 0m, 28.16157m },
+        { 20m, 9.648674517m, 1.813951m },
+        { 100m, 13.13153477m, 12.34364m },
+        { 100m, 29.959119m, 28.16157m },
     };
 
     /// <summary>Replays the original fertiliser unit test.</summary>
     [Theory]
     [MemberData(nameof(Fertiliser_NH3_EmissionCases))]
-    public void Fertiliser_NH3_Emission_AllOutputsCorrect(decimal rate_N, decimal NH3_EmissionFactor, decimal NH3_ModelCoefficientUncertainty, decimal expectedResult)
+    public void Fertiliser_NH3_Emission_AllOutputsCorrect(decimal rate_N, decimal NH3_EmissionFactor, decimal expectedResult)
     {
-        var actualResult = FertiliserEquations.Fertiliser_NH3_Emission(rate_N, NH3_EmissionFactor, NH3_ModelCoefficientUncertainty);
+        var actualResult = FertiliserEquations.Fertiliser_NH3_Emission(rate_N, NH3_EmissionFactor);
 
         Assert.Equal(expectedResult, actualResult, 5);
     }
