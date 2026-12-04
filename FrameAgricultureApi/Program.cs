@@ -1,5 +1,7 @@
 using FrameAgricultureApi.Config;
 using FrameAgricultureApi.Infrastructure;
+using FrameAgricultureApi.Core.Lookups;
+using FrameAgricultureApi.Infrastructure.Lookups;
 using FrameAgricultureApi.ComponentLogic.CoverCropComponent;
 using FrameAgricultureApi.Utils;
 using FrameAgricultureApi.Utils.Http;
@@ -166,6 +168,8 @@ static void ConfigureMongo(IServiceCollection services, IConfiguration configura
     });
     services.AddSingleton<MongoDbSeeder>();
     services.AddScoped(typeof(IMongoService<>), typeof(FrameAgricultureApi.Infrastructure.MongoService<>));
+    services.AddScoped<ICoverCropLookup, MongoCoverCropLookup>();
+    services.AddScoped<IFertiliserLookup, MongoFertiliserLookup>();
 }
 
 [ExcludeFromCodeCoverage]
