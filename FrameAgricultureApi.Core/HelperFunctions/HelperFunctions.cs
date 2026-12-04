@@ -31,12 +31,12 @@ public static class HelperFunctions
     /// <param name="array1">The first array</param>
     /// <param name="array2">The second array</param>
     /// <returns>The sum of the product of the corresponding elements</returns>
-    public static double SumProduct(double[] array1, double[] array2)
+    public static decimal SumProduct(decimal[] array1, decimal[] array2)
     {
         if (array1.Length != array2.Length)
-        { return double.NaN; }
+        { throw new Exception(); }
 
-        double sum = 0;
+        decimal sum = 0;
         for (int i = 0; i < array1.Length; i++)
         {
             sum += array1[i] * array2[i];
