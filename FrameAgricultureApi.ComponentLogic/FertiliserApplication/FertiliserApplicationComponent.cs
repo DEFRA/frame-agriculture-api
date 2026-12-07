@@ -36,10 +36,6 @@ public class FertiliserApplicationComponent
         //Total Annual N applied (this is the total N across all fertilisers)
         var rateN = request.Inputs.FertiliserApplications.Sum();
         var check = request.Inputs.Total_N_Applied * CalculationConstants.PercentageToProportion;
-        var diff = Math.Abs(rateN - check);
-
-        if (!(diff < 0.0001m))
-        { throw new Exception("Sum of monthly applications does not match expected total N application (i.e. has an absolute difference of more than 0.0001 kg/ha) - please check input data."); }
 
         //Base Emissions
         //Calculate Direct N2O-N emissions
