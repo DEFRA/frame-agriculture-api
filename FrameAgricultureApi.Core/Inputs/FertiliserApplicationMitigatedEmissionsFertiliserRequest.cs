@@ -56,12 +56,6 @@ public class FertiliserApplicationMitigatedEmissionsFertiliserRequestInputs
     public required decimal Total_N_Applied { get; set; }
 
     /// <summary>
-    /// Share of total nitrogen supplied by this fertiliser type, as a percentage (0 to 100).
-    /// </summary>
-    [Required]
-    public required decimal PercentageFertiliserType { get; set; }
-
-    /// <summary>
     /// Whether soil pH is below 7, used in the ammonium sulphate/diammonium phosphate ammonia modification.
     /// </summary>
     [Required]
@@ -110,11 +104,17 @@ public class FertiliserApplicationMitigatedEmissionsFertiliserRequestEmissionFac
     [JsonPropertyName("n2NRatio")]
     public required decimal N2_N_Ratio { get; set; }
 
+    [Required]
+    public required decimal N2O_N_EmissionFactor { get; set; }
+
     /// <summary>
     /// Nitrogen leached as nitrate, as a percentage, resolved from CropLookup.RetrieveFracLeach.
     /// </summary>
     [Required]
     public required decimal FracLeach { get; set; }
+
+    [Required]
+    public required decimal IpccEf1 { get; set; }
 
     /// <summary>
     /// Indirect N2O-N emission factor for volatilisation, as a percentage, resolved from CropLookup.RetrieveIPCCEmissionFactor4.
@@ -127,6 +127,9 @@ public class FertiliserApplicationMitigatedEmissionsFertiliserRequestEmissionFac
     /// </summary>
     [Required]
     public required decimal IpccEf5 { get; set; }
+
+    [Required]
+    public required Dictionary<Month, decimal> NH3_N_MonthlyEmissionFactor { get; set; }
 }
 
 /// <summary>

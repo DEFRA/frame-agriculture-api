@@ -35,7 +35,7 @@ public class FertiliserApplicationComponent
 
         //Total Annual N applied (this is the total N across all fertilisers)
         var rateN = request.Inputs.FertiliserApplications.Sum();
-        var check = request.Inputs.Total_N_Applied * request.Inputs.PercentageFertiliserType * CalculationConstants.PercentageToProportion;
+        var check = request.Inputs.Total_N_Applied * CalculationConstants.PercentageToProportion;
         var diff = Math.Abs(rateN - check);
 
         if (!(diff < 0.0001m))
@@ -46,34 +46,18 @@ public class FertiliserApplicationComponent
         //unmitigated
         if (request.Inputs.FertiliserType.Equals(FertiliserType.Urea) || request.Inputs.FertiliserType.Equals(FertiliserType.UreaAmmoniumNitrate))
         {
-            mitigatedEmissions.Direct_N2O_N.Value = (request.Inputs.PercentageFertiliserType * CalculationConstants.PercentageToProportion) * FertiliserFunctions.Calculate_N2O_N_UreaBasedFertiliser(
+            mitigatedEmissions.Direct_N2O_N.Value = CalculationConstants.PercentageToProportion * FertiliserFunctions.Calculate_N2O_N_UreaBasedFertiliser(
                 request.Inputs.Total_N_Applied
             )
             * request.MitigationFactors.N2O_ReductionFactor;
         }
         else
         {
-            mitigatedEmissions.Direct_N2O_N.Value = (request.Inputs.PercentageFertiliserType * CalculationConstants.PercentageToProportion) * FertiliserFunctions.Calculate_N2O_N_NonUreaBasedFertiliser(
+            mitigatedEmissions.Direct_N2O_N.Value = CalculationConstants.PercentageToProportion * FertiliserFunctions.Calculate_N2O_N_NonUreaBasedFertiliser(
                 request.Inputs.Total_N_Applied,
                 request.Inputs.AnnualAverageRainfall
             )
             * request.MitigationFactors.N2O_ReductionFactor;
-        }
-
-        //Calculate NH4-N emissions
-        //Calculate ammonia emissions factor
-        if (rateN > 0)
-        {
-            //calculate ammonia emissions by month
-            mitigatedEmissions.Direct_NH3_N.Value = 0m;
-            for (int i = 0; i < 12; i++)
-            {
-                decimal ammoniaEF = FertiliserFunctions.CalculateFertiliser_NH3_EmissionFactor(request.Inputs.FertiliserApplications[i], request.Inputs.MonthlyTemperatures[i],
-                    request.Inputs.AcidicSoil, request.Inputs.RainfallEventProbabilities, request.Inputs.FertiliserType);
-
-                mitigatedEmissions.Direct_NH3_N.Value += FertiliserEquations.Fertiliser_NH3_Emission(request.Inputs.FertiliserApplications[i], ammoniaEF);
-            }
-            mitigatedEmissions.Direct_NH3_N.Value *= request.MitigationFactors.NH3_ReductionFactor;
         }
 
         //Calculate NO-N emissions
