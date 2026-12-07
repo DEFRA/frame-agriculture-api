@@ -8,7 +8,7 @@ namespace FrameAgricultureApi;
 public class FertiliserApplicationController : ControllerBase
 {
     private readonly FertiliserApplicationComponent _fertiliserApplication;
-    
+
     public FertiliserApplicationController(FertiliserApplicationComponent fertiliserApplicationComponent)
     {
         _fertiliserApplication = fertiliserApplicationComponent;
