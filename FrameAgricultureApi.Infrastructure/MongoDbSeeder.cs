@@ -29,6 +29,7 @@ public class MongoDbSeeder(IMongoDatabase database)
         await DeleteCollectionDataAsync<OrganicMatterSpreadingLookUpEntity>("OrganicMatterSpreading");
         await DeleteCollectionDataAsync<OutdoorExcretionLookUpEntity>("OutdoorExcretion");
         await DeleteCollectionDataAsync<PigManureSpreadingLookUpEntity>("PigManureSpreading");
+        await DeleteCollectionDataAsync<PhysicalLookUpEntity>("Physical");
         await DeleteCollectionDataAsync<PoultryManureSpreadingLookUpEntity>("PoultryManureSpreading");
         await DeleteCollectionDataAsync<ResidueMitigationLookUpEntity>("ResidueMitigation");
         await DeleteCollectionDataAsync<SheepGeneralCoefficientsLookUpEntity>("Sheep_GeneralCoefficients");
@@ -57,6 +58,7 @@ public class MongoDbSeeder(IMongoDatabase database)
         await SeedCollectionAsync<OrganicMatterSpreadingLookUpEntity>("OrganicMatterSpreading.json", "OrganicMatterSpreading");
         await SeedCollectionAsync<OutdoorExcretionLookUpEntity>("OutdoorExcretion.json", "OutdoorExcretion");
         await SeedCollectionAsync<PigManureSpreadingLookUpEntity>("PigManureSpreading.json", "PigManureSpreading");
+        await SeedCollectionAsync<PhysicalLookUpEntity>("Physical.json", "Physical");
         await SeedCollectionAsync<PoultryManureSpreadingLookUpEntity>("PoultryManureSpreading.json", "PoultryManureSpreading");
         await SeedCollectionAsync<ResidueMitigationLookUpEntity>("ResidueMitigation.json", "ResidueMitigation");
         await SeedCollectionAsync<SheepGeneralCoefficientsLookUpEntity>("Sheep_GeneralCoefficients.json", "Sheep_GeneralCoefficients");

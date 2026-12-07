@@ -173,6 +173,7 @@ static void ConfigureMongo(IServiceCollection services, IConfiguration configura
     services.AddScoped(typeof(IMongoService<>), typeof(FrameAgricultureApi.Infrastructure.MongoService<>));
     services.AddScoped<ICoverCropLookup, MongoCoverCropLookup>();
     services.AddScoped<IFertiliserLookup, MongoFertiliserLookup>();
+    services.AddScoped<IPhysicalLookup, MongoPhysicalLookup>();
     services.AddScoped<IFertiliserMitigationLookup, MongoFertiliserMitigationLookup>();
     services.AddScoped<IMitigationConflictLookup, MongoMitigationConflictLookup>();
     services.AddScoped<MitigationConflictValidator>();
