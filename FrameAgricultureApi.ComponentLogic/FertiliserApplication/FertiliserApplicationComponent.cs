@@ -27,8 +27,7 @@ public class FertiliserApplicationComponent
     /// <param name="methods">Selected mitigation methods.</param>
     /// <returns>Fertiliser application emissions and nitrogen-applied outputs.</returns>
     public FertiliserApplicationEmissions FertiliserApplicationEmissions(
-        FertiliserApplicationMitigatedEmissionsFertiliserRequest request,
-        List<MitigationMethod> methods)
+        FertiliserApplicationMitigatedEmissionsFertiliserRequest request)
     {
 
         FertiliserApplicationEmissions mitigatedEmissions = new();
@@ -42,9 +41,6 @@ public class FertiliserApplicationComponent
         if (!(diff < 0.0001m))
         { throw new Exception("Sum of monthly applications does not match expected total N application (i.e. has an absolute difference of more than 0.0001 kg/ha) - please check input data."); }
 
-        var multiplier = FertiliserFunctions.CalculateMitigation(methods, ComponentType.FertiliserApplication,
-            request.Inputs.FertiliserType, _mitigationLookup);
-
         //Base Emissions
         //Calculate Direct N2O-N emissions
         //unmitigated
@@ -53,7 +49,7 @@ public class FertiliserApplicationComponent
             mitigatedEmissions.Direct_N2O_N.Value = (request.Inputs.PercentageFertiliserType * CalculationConstants.PercentageToProportion) * FertiliserFunctions.Calculate_N2O_N_UreaBasedFertiliser(
                 request.Inputs.Total_N_Applied
             )
-            * multiplier.N2O_ReductionFactor;
+            * request.MitigationFactors.N2O_ReductionFactor;
         }
         else
         {
@@ -61,7 +57,7 @@ public class FertiliserApplicationComponent
                 request.Inputs.Total_N_Applied,
                 request.Inputs.AnnualAverageRainfall
             )
-            * multiplier.N2O_ReductionFactor;
+            * request.MitigationFactors.N2O_ReductionFactor;
         }
 
         //Calculate NH4-N emissions
@@ -77,7 +73,7 @@ public class FertiliserApplicationComponent
 
                 mitigatedEmissions.Direct_NH3_N.Value += FertiliserEquations.Fertiliser_NH3_Emission(request.Inputs.FertiliserApplications[i], ammoniaEF);
             }
-            mitigatedEmissions.Direct_NH3_N.Value *= multiplier.NH3_ReductionFactor;
+            mitigatedEmissions.Direct_NH3_N.Value *= request.MitigationFactors.NH3_ReductionFactor;
         }
 
         //Calculate NO-N emissions
@@ -88,7 +84,7 @@ public class FertiliserApplicationComponent
 
         //Calculate NO3-N emissions
         mitigatedEmissions.Mitigated_NO3_N_Leached.Value = FertiliserEquations.NO3_N_Leached(rateN, request.EmissionFactors.FracLeach);
-        mitigatedEmissions.Mitigated_NO3_N_Leached.Value *= multiplier.LeachingReductionFactor;
+        mitigatedEmissions.Mitigated_NO3_N_Leached.Value *= request.MitigationFactors.LeachingReductionFactor;
 
         //Calculate Indirect N2ON from leached NO3
         mitigatedEmissions.Indirect_N2O_N_Leached.Value = GenericEquations.EmissionPercentageFactor(mitigatedEmissions.Mitigated_NO3_N_Leached.Value, request.EmissionFactors.IpccEf5);

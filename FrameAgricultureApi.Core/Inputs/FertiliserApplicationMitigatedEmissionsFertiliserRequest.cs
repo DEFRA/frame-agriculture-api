@@ -140,5 +140,11 @@ public class FertiliserApplicationMitigatedEmissionsFertiliserRequestMitigationF
     /// </summary>
     [Required]
     [JsonPropertyName("factorNitrousOxide")]
-    public required decimal AmmoniaReduction { get; set; }
+    public required decimal NH3_ReductionFactor { get; set; }
+
+    [Required]
+    public required decimal N2O_ReductionFactor { get; set; }
+
+    [Required]
+    public required decimal LeachingReductionFactor { get; set; }
 }
