@@ -2,6 +2,7 @@ using FrameAgricultureApi.ComponentLogic.FertiliserApplication;
 using FrameAgricultureApi.Core.Constants;
 using FrameAgricultureApi.Core.Enums;
 using FrameAgricultureApi.Core.Inputs;
+using FrameAgricultureApi.Core.Lookups;
 using FrameAgricultureApi.Core.Outputs;
 using FrameAgricultureApi.Generic;
 
@@ -26,10 +27,13 @@ public class FertiliserApplicationComponent
     /// <summary>
     /// Calculates mitigated emissions from fertiliser application.
     /// </summary>
-    /// <param name="request">Application inputs, resolved emission factors and mitigation multipliers.</param>
+    /// <param name="request">Application inputs and resolved emission factors.</param>
+    /// <param name="methods">Selected mitigation methods.</param>
+    /// <param name="lookup">Lookup supplying mitigation reduction percentages.</param>
     /// <returns>Fertiliser application emissions and nitrogen-applied outputs.</returns>
     public FertiliserApplicationEmissions MitigatedEmissionsFertiliser(
-        FertiliserApplicationMitigatedEmissionsFertiliserRequest request)
+        FertiliserApplicationMitigatedEmissionsFertiliserRequest request,
+        List<MitigationMethod> methods, IFertiliserMitigationLookup lookup)
     {
 
         FertiliserApplicationEmissions mitigatedEmissions = new();
@@ -43,6 +47,9 @@ public class FertiliserApplicationComponent
         if (!(diff < 0.0001m))
         { throw new Exception("Sum of monthly applications does not match expected total N application (i.e. has an absolute difference of more than 0.0001 kg/ha) - please check input data."); }
 
+        var multiplier = FertiliserFunctions.CalculateMitigation(methods, ComponentType.FertiliserApplication,
+            request.Inputs.FertiliserType, lookup);
+
         //Base Emissions
         //Calculate Direct N2O-N emissions
         //unmitigated
@@ -51,15 +58,15 @@ public class FertiliserApplicationComponent
             mitigatedEmissions.Direct_N2O_N.Value = (request.Inputs.PercentageFertiliserType * CalculationConstants.PercentageToProportion) * FertiliserFunctions.Calculate_N2O_N_UreaBasedFertiliser(
                 request.Inputs.Total_N_Applied
             )
-            * multiplier.Factor_N2O;
+            * multiplier.N2O_RF;
         }
         else
         {
             mitigatedEmissions.Direct_N2O_N.Value = (request.Inputs.PercentageFertiliserType * CalculationConstants.PercentageToProportion) * FertiliserFunctions.Calculate_N2O_N_NonUreaBasedFertiliser(
                 request.Inputs.Total_N_Applied,
-                PhysicalLookup.RetrieveAnnualAverageRainfall(gridSquare_ID)
+                request.Inputs.AnnualAverageRainfall
             )
-            * multiplier.Factor_N2O;
+            * multiplier.N2O_RF;
         }
 
         //Calculate NH4-N emissions
@@ -70,32 +77,31 @@ public class FertiliserApplicationComponent
             mitigatedEmissions.Direct_NH3_N.Value = 0m;
             for (int i = 0; i < 12; i++)
             {
-                Month month = (Month)i;
-                decimal ammoniaEF = FertiliserFunctions.CalculateFertiliser_NH3_EmissionFactor(request.Inputs.FertiliserApplications[i], PhysicalLookup.RetrieveMonthlyTemperature(month, gridSquare_ID),
-                    acidicSoil, PhysicalLookup.RetrieveRainfallEventProbability(gridSquare_ID), request.Inputs.FertiliserType);
+                decimal ammoniaEF = FertiliserFunctions.CalculateFertiliser_NH3_EmissionFactor(request.Inputs.FertiliserApplications[i], request.Inputs.MonthlyTemperatures[i],
+                    request.Inputs.AcidicSoil, request.Inputs.RainfallEventProbabilities, request.Inputs.FertiliserType);
 
                 mitigatedEmissions.Direct_NH3_N.Value += FertiliserEquations.Fertiliser_NH3_Emission(request.Inputs.FertiliserApplications[i], ammoniaEF);
             }
-            mitigatedEmissions.Direct_NH3_N.Value *= multiplier.Factor_NH3;
+            mitigatedEmissions.Direct_NH3_N.Value *= multiplier.NH3_RF;
         }
 
         //Calculate NO-N emissions
-        mitigatedEmissions.Direct_NO_N.Value = GenericEquations.EmissionProportionFactor(mitigatedEmissions.Direct_N2O_N.Value, CropLookup.RetrieveRatioNON());
+        mitigatedEmissions.Direct_NO_N.Value = GenericEquations.EmissionProportionFactor(mitigatedEmissions.Direct_N2O_N.Value, request.EmissionFactors.NO_N_Ratio);
 
         //Calculate N2-N emissions
-        mitigatedEmissions.Direct_N2_N.Value = GenericEquations.EmissionProportionFactor(mitigatedEmissions.Direct_N2O_N.Value, CropLookup.RetrieveRatioN2N());
+        mitigatedEmissions.Direct_N2_N.Value = GenericEquations.EmissionProportionFactor(mitigatedEmissions.Direct_N2O_N.Value, request.EmissionFactors.N2_N_Ratio);
 
         //Calculate NO3-N emissions
-        mitigatedEmissions.Mitigated_NO3_N_Leached.Value = FertiliserEquations.NO3_N_Leached(rateN, CropLookup.RetrieveFracLeach());
-        mitigatedEmissions.Mitigated_NO3_N_Leached.Value *= multiplier.FactorLeaching;
+        mitigatedEmissions.Mitigated_NO3_N_Leached.Value = FertiliserEquations.NO3_N_Leached(rateN, request.EmissionFactors.FracLeach);
+        mitigatedEmissions.Mitigated_NO3_N_Leached.Value *= multiplier.LeachingRF;
 
         //Calculate Indirect N2ON from leached NO3
-        mitigatedEmissions.Indirect_N2O_N_Leached.Value = GenericEquations.EmissionPercentageFactor(mitigatedEmissions.Mitigated_NO3_N_Leached.Value, CropLookup.RetrieveIPCCEmissionFactor5());
+        mitigatedEmissions.Indirect_N2O_N_Leached.Value = GenericEquations.EmissionPercentageFactor(mitigatedEmissions.Mitigated_NO3_N_Leached.Value, request.EmissionFactors.IpccEf5);
 
         //Calculate Indirect N2ON from redeposition
 
         var source = mitigatedEmissions.Direct_NO_N.Value + mitigatedEmissions.Direct_NH3_N.Value;
-        mitigatedEmissions.Indirect_N2O_N_Redeposition.Value = GenericEquations.EmissionPercentageFactor(source, CropLookup.RetrieveIPCCEmissionFactor4());
+        mitigatedEmissions.Indirect_N2O_N_Redeposition.Value = GenericEquations.EmissionPercentageFactor(source, request.EmissionFactors.IpccEf4);
 
         //Calculate CH4 emissions
         //No methane emissions from fertiliser application

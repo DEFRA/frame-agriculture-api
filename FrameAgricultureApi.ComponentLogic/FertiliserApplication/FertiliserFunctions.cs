@@ -1,11 +1,44 @@
 using FrameAgricultureApi.Core.Constants;
 using FrameAgricultureApi.Core.Enums;
+using FrameAgricultureApi.Core.Lookups;
 
 namespace FrameAgricultureApi.ComponentLogic.FertiliserApplication;
 
 /// <summary>Fertiliser calculations composed from the individual emission equations.</summary>
 public static class FertiliserFunctions
 {
+    /// <summary>
+    /// Resolves reduction percentages for the selected methods and multiplies their remaining-emissions factors.
+    /// An empty method list returns a multiplier of one for every output.
+    /// </summary>
+    public static MitigationReductionFactor CalculateMitigation(List<MitigationMethod> methods, ComponentType component,
+        FertiliserType fertiliserType, IFertiliserMitigationLookup lookup)
+    {
+        ArgumentNullException.ThrowIfNull(methods);
+        ArgumentNullException.ThrowIfNull(lookup);
+
+        var factors = new MitigationReductionFactor
+        {
+            NH3_RF = 1m,
+            LeachingRF = 1m,
+            CH4_RF = 1m,
+            MineralisationRF = 1m,
+            N2O_RF = 1m
+        };
+
+        foreach (var method in methods)
+        {
+            var reductions = lookup.GetReductionFactors(component, fertiliserType, method);
+            factors.NH3_RF *= (CalculationConstants.FullPercentage - reductions.NH3_RF) * CalculationConstants.PercentageToProportion;
+            factors.LeachingRF *= (CalculationConstants.FullPercentage - reductions.LeachingRF) * CalculationConstants.PercentageToProportion;
+            factors.CH4_RF *= (CalculationConstants.FullPercentage - reductions.CH4_RF) * CalculationConstants.PercentageToProportion;
+            factors.MineralisationRF *= (CalculationConstants.FullPercentage - reductions.MineralisationRF) * CalculationConstants.PercentageToProportion;
+            factors.N2O_RF *= (CalculationConstants.FullPercentage - reductions.N2O_RF) * CalculationConstants.PercentageToProportion;
+        }
+
+        return factors;
+    }
+
     /// <summary>Calculates kg N2O-N from urea fertilisers after removing background emissions.</summary>
     public static decimal Calculate_N2O_N_UreaBasedFertiliser(decimal rate_N)
     {
