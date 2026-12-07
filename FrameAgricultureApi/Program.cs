@@ -2,6 +2,7 @@ using FrameAgricultureApi.Config;
 using FrameAgricultureApi.Infrastructure;
 using FrameAgricultureApi.Core.Lookups;
 using FrameAgricultureApi.Infrastructure.Lookups;
+using FrameAgricultureApi.ComponentLogic;
 using FrameAgricultureApi.ComponentLogic.CoverCropComponent;
 using FrameAgricultureApi.ComponentLogic.FertiliserApplication;
 using FrameAgricultureApi.Utils;
@@ -80,6 +81,7 @@ static void ConfigureServices(WebApplicationBuilder builder)
 
     services.AddHttpContextAccessor();
     services.AddScoped<CoverCropsComponent>();
+    services.AddScoped<FertiliserApplicationComponent>();
     services.AddScoped<CoverCropInputLookup>();
 
     ConfigureHeaderPropagation(services, configuration);

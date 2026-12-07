@@ -21,11 +21,11 @@ public class FertiliserMitigationTests
             new List<MitigationMethod> { MitigationMethod.NitrificationInhibitor, MitigationMethod.UreaseInhibitor },
             ComponentType.FertiliserApplication, FertiliserType.Urea, lookup);
 
-        Assert.Equal(0.4m, factors.NH3_RF);
-        Assert.Equal(0.495m, factors.LeachingRF);
-        Assert.Equal(0.75m, factors.CH4_RF);
-        Assert.Equal(0m, factors.MineralisationRF);
-        Assert.Equal(0.77m, factors.N2O_RF);
+        Assert.Equal(0.4m, factors.NH3_ReductionFactor);
+        Assert.Equal(0.495m, factors.LeachingReductionFactor);
+        Assert.Equal(0.75m, factors.CH4_ReductionFactor);
+        Assert.Equal(0m, factors.MineralisationReductionFactor);
+        Assert.Equal(0.77m, factors.N2O_ReductionFactor);
     }
 
     [Fact]
@@ -36,11 +36,11 @@ public class FertiliserMitigationTests
         var factors = FertiliserFunctions.CalculateMitigation(new List<MitigationMethod>(),
             ComponentType.FertiliserApplication, FertiliserType.Urea, lookup);
 
-        Assert.Equal(1m, factors.NH3_RF);
-        Assert.Equal(1m, factors.LeachingRF);
-        Assert.Equal(1m, factors.CH4_RF);
-        Assert.Equal(1m, factors.MineralisationRF);
-        Assert.Equal(1m, factors.N2O_RF);
+        Assert.Equal(1m, factors.NH3_ReductionFactor);
+        Assert.Equal(1m, factors.LeachingReductionFactor);
+        Assert.Equal(1m, factors.CH4_ReductionFactor);
+        Assert.Equal(1m, factors.MineralisationReductionFactor);
+        Assert.Equal(1m, factors.N2O_ReductionFactor);
         lookup.DidNotReceiveWithAnyArgs().GetReductionFactors(default, default, default);
     }
 }

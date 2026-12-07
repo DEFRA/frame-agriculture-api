@@ -1,7 +1,9 @@
 using FrameAgricultureApi.ComponentLogic;
 using FrameAgricultureApi.Core.Enums;
 using FrameAgricultureApi.Core.Inputs;
+using FrameAgricultureApi.Core.Lookups;
 using FrameAgricultureApi.Core.Outputs;
+using NSubstitute;
 
 namespace FrameAgricultureApi.Test.ComponentTests;
 
@@ -194,7 +196,7 @@ public class FertiliserApplicationTests
         FertiliserApplicationUnmitigatedEmissionsFertiliserRequest request,
         FertiliserApplicationEmissions expected)
     {
-        var component = new FertiliserApplicationComponent();
+        var component = new FertiliserApplicationComponent(Substitute.For<IFertiliserMitigationLookup>());
 
         var actual = component.UnmitigatedEmissionsFertiliser(request);
 
@@ -210,9 +212,10 @@ public class FertiliserApplicationTests
         FertiliserApplicationMitigatedEmissionsFertiliserRequest request,
         FertiliserApplicationEmissions expected)
     {
-        var component = new FertiliserApplicationComponent();
+        var component = new FertiliserApplicationComponent(Substitute.For<IFertiliserMitigationLookup>());
 
-        var actual = component.MitigatedEmissionsFertiliser(request);
+        // TODO: Supply the selected mitigation methods and their lookup rows when licensing is resolved.
+        var actual = component.MitigatedEmissionsFertiliser(request, new List<MitigationMethod>());
 
         AssertAllOutputs(expected, actual);
     }

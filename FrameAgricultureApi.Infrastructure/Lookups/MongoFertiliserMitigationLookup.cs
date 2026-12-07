@@ -26,6 +26,6 @@ public class MongoFertiliserMitigationLookup : IFertiliserMitigationLookup
                 $"Fertiliser mitigation '{mitigationMethod}' was not found for component '{component}' and fertiliser type '{fertiliserType}'.");
 
         return new FertiliserMitigationReductionFactors(
-            lookup.NH3_RF, lookup.LeachingRF, lookup.CH4_RF, lookup.MineralisationRF, lookup.N2O_RF);
+            lookup.NH3_ReductionFactor, lookup.LeachingReductionFactor, lookup.CH4_ReductionFactor, lookup.MineralisationReductionFactor, lookup.N2O_ReductionFactor);
     }
 }

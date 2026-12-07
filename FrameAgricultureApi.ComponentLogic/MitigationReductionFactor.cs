@@ -6,17 +6,17 @@ namespace FrameAgricultureApi.ComponentLogic;
 public class MitigationReductionFactor
 {
     /// <summary>NH3 remaining-emissions multiplier.</summary>
-    public decimal NH3_RF { get; set; }
+    public decimal NH3_ReductionFactor { get; set; }
 
     /// <summary>Leaching remaining-emissions multiplier.</summary>
-    public decimal LeachingRF { get; set; }
+    public decimal LeachingReductionFactor { get; set; }
 
     /// <summary>CH4 remaining-emissions multiplier.</summary>
-    public decimal CH4_RF { get; set; }
+    public decimal CH4_ReductionFactor { get; set; }
 
     /// <summary>Mineralisation remaining-emissions multiplier.</summary>
-    public decimal MineralisationRF { get; set; }
+    public decimal MineralisationReductionFactor { get; set; }
 
     /// <summary>N2O remaining-emissions multiplier.</summary>
-    public decimal N2O_RF { get; set; }
+    public decimal N2O_ReductionFactor { get; set; }
 }

@@ -19,21 +19,21 @@ public static class FertiliserFunctions
 
         var factors = new MitigationReductionFactor
         {
-            NH3_RF = 1m,
-            LeachingRF = 1m,
-            CH4_RF = 1m,
-            MineralisationRF = 1m,
-            N2O_RF = 1m
+            NH3_ReductionFactor = 1m,
+            LeachingReductionFactor = 1m,
+            CH4_ReductionFactor = 1m,
+            MineralisationReductionFactor = 1m,
+            N2O_ReductionFactor = 1m
         };
 
         foreach (var method in methods)
         {
             var reductions = lookup.GetReductionFactors(component, fertiliserType, method);
-            factors.NH3_RF *= (CalculationConstants.FullPercentage - reductions.NH3_RF) * CalculationConstants.PercentageToProportion;
-            factors.LeachingRF *= (CalculationConstants.FullPercentage - reductions.LeachingRF) * CalculationConstants.PercentageToProportion;
-            factors.CH4_RF *= (CalculationConstants.FullPercentage - reductions.CH4_RF) * CalculationConstants.PercentageToProportion;
-            factors.MineralisationRF *= (CalculationConstants.FullPercentage - reductions.MineralisationRF) * CalculationConstants.PercentageToProportion;
-            factors.N2O_RF *= (CalculationConstants.FullPercentage - reductions.N2O_RF) * CalculationConstants.PercentageToProportion;
+            factors.NH3_ReductionFactor *= (CalculationConstants.FullPercentage - reductions.NH3_ReductionFactor) * CalculationConstants.PercentageToProportion;
+            factors.LeachingReductionFactor *= (CalculationConstants.FullPercentage - reductions.LeachingReductionFactor) * CalculationConstants.PercentageToProportion;
+            factors.CH4_ReductionFactor *= (CalculationConstants.FullPercentage - reductions.CH4_ReductionFactor) * CalculationConstants.PercentageToProportion;
+            factors.MineralisationReductionFactor *= (CalculationConstants.FullPercentage - reductions.MineralisationReductionFactor) * CalculationConstants.PercentageToProportion;
+            factors.N2O_ReductionFactor *= (CalculationConstants.FullPercentage - reductions.N2O_ReductionFactor) * CalculationConstants.PercentageToProportion;
         }
 
         return factors;
