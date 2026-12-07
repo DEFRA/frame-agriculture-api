@@ -26,7 +26,7 @@ public class FertiliserApplicationComponent
     /// <param name="request">Application inputs and resolved emission factors.</param>
     /// <param name="methods">Selected mitigation methods.</param>
     /// <returns>Fertiliser application emissions and nitrogen-applied outputs.</returns>
-    public FertiliserApplicationEmissions MitigatedEmissionsFertiliser(
+    public FertiliserApplicationEmissions FertiliserApplicationEmissions(
         FertiliserApplicationMitigatedEmissionsFertiliserRequest request,
         List<MitigationMethod> methods)
     {
