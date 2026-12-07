@@ -21,17 +21,6 @@ public class FertiliserApplicationComponent
     }
 
     /// <summary>
-    /// Calculates unmitigated emissions from fertiliser application.
-    /// </summary>
-    /// <param name="request">Application inputs and resolved emission factors.</param>
-    /// <returns>Fertiliser application emissions and nitrogen-applied outputs.</returns>
-    public FertiliserApplicationEmissions UnmitigatedEmissionsFertiliser(
-        FertiliserApplicationUnmitigatedEmissionsFertiliserRequest request)
-    {
-        throw new NotImplementedException();
-    }
-
-    /// <summary>
     /// Calculates mitigated emissions from fertiliser application.
     /// </summary>
     /// <param name="request">Application inputs and resolved emission factors.</param>
