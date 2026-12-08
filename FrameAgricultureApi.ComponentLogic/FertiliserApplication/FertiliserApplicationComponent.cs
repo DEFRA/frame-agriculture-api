@@ -34,7 +34,7 @@ public class FertiliserApplicationComponent
 
 
         //Total Annual N applied (this is the total N across all fertilisers)
-        var rateN = request.Inputs.FertiliserApplications.Sum();
+        var rateN = request.Inputs.FertiliserApplications.Values.Sum();
         var check = request.Inputs.Total_N_Applied * CalculationConstants.PercentageToProportion;
 
         //Base Emissions
@@ -42,19 +42,27 @@ public class FertiliserApplicationComponent
         //unmitigated
         if (request.Inputs.FertiliserType.Equals(FertiliserType.Urea) || request.Inputs.FertiliserType.Equals(FertiliserType.UreaAmmoniumNitrate))
         {
-            mitigatedEmissions.Direct_N2O_N.Value = CalculationConstants.PercentageToProportion * FertiliserFunctions.Calculate_N2O_N_UreaBasedFertiliser(
+            mitigatedEmissions.Direct_N2O_N.Value = FertiliserFunctions.Calculate_N2O_N_UreaBasedFertiliser(
                 request.Inputs.Total_N_Applied
             )
-            * request.MitigationFactors.N2O_ReductionFactor;
+            * (1.00m - request.MitigationFactors.N2O_ReductionFactor);
         }
         else
         {
-            mitigatedEmissions.Direct_N2O_N.Value = CalculationConstants.PercentageToProportion * FertiliserFunctions.Calculate_N2O_N_NonUreaBasedFertiliser(
+            mitigatedEmissions.Direct_N2O_N.Value = FertiliserFunctions.Calculate_N2O_N_NonUreaBasedFertiliser(
                 request.Inputs.Total_N_Applied,
                 request.Inputs.AnnualAverageRainfall
             )
-            * request.MitigationFactors.N2O_ReductionFactor;
+            * (1.00m - request.MitigationFactors.N2O_ReductionFactor);
         }
+
+        foreach (var month in CalculationConstants.MonthsOfYear)
+        {
+            mitigatedEmissions.Direct_NH3_N.Value += FertiliserEquations.Fertiliser_NH3_Emission(request.Inputs.FertiliserApplications[month],
+            request.EmissionFactors.NH3_N_MonthlyEmissionFactor[month]);
+        }
+
+        mitigatedEmissions.MitigatedDirect_NH3_N.Value = mitigatedEmissions.Direct_NH3_N.Value * (1.0m - request.MitigationFactors.NH3_ReductionFactor);
 
         //Calculate NO-N emissions
         mitigatedEmissions.Direct_NO_N.Value = GenericEquations.EmissionProportionFactor(mitigatedEmissions.Direct_N2O_N.Value, request.EmissionFactors.NO_N_Ratio);
@@ -64,14 +72,13 @@ public class FertiliserApplicationComponent
 
         //Calculate NO3-N emissions
         mitigatedEmissions.Mitigated_NO3_N_Leached.Value = FertiliserEquations.NO3_N_Leached(rateN, request.EmissionFactors.FracLeach);
-        mitigatedEmissions.Mitigated_NO3_N_Leached.Value *= request.MitigationFactors.LeachingReductionFactor;
+        mitigatedEmissions.Mitigated_NO3_N_Leached.Value *= 1.0m - request.MitigationFactors.LeachingReductionFactor;
 
         //Calculate Indirect N2ON from leached NO3
         mitigatedEmissions.Indirect_N2O_N_Leached.Value = GenericEquations.EmissionPercentageFactor(mitigatedEmissions.Mitigated_NO3_N_Leached.Value, request.EmissionFactors.IpccEf5);
 
         //Calculate Indirect N2ON from redeposition
-
-        var source = mitigatedEmissions.Direct_NO_N.Value + mitigatedEmissions.Direct_NH3_N.Value;
+        var source = mitigatedEmissions.Direct_NO_N.Value + mitigatedEmissions.MitigatedDirect_NH3_N.Value;
         mitigatedEmissions.Indirect_N2O_N_Redeposition.Value = GenericEquations.EmissionPercentageFactor(source, request.EmissionFactors.IpccEf4);
 
         //Calculate CH4 emissions
