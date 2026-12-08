@@ -7,3 +7,7 @@
 - Use plural nouns for endpoint resource paths.
 - Name emissions using the structure `[Mitigated]<PathwayType>_<ChemicalFormula>`. Include the `Mitigated` prefix only when the emission is mitigated; omit it otherwise. Follow the prefix with the pathway type, such as `Direct`, `IndirectLeaching`, or `IndirectDeposition`, then the chemical formula separated by an underscore. For example, use `IndirectRedeposition_N2O_N` for an unmitigated emission and `MitigatedIndirectRedeposition_N2O_N` for a mitigated emission.
 - Use chemical symbols or formulas rather than chemical names in identifiers. Separate each chemical symbol or formula from surrounding words with underscores, preserving its chemical casing and the existing casing of the surrounding words; for example, use `ManureManagement_CH4` instead of `ManureManagementMethane`, `Factor_N2O` instead of `FactorNitrousOxide`, and `NH3_ModelCoefficientUncertainty` instead of `AmmoniaModelCoefficientUncertainty`. Standalone formulas remain unchanged, for example `N2O`.
+
+## Input and output values
+
+- Prefer proportions over percentages for inputs and outputs; for example, represent 30% as `0.3m` rather than `30m`.
