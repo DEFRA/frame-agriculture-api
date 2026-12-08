@@ -5,6 +5,167 @@
     "version": "1.0.0"
   },
   "paths": {
+    "/api/fertiliser-applications/physical-inputs/{gridCell}": {
+      "get": {
+        "tags": [
+          "FertiliserApplications"
+        ],
+        "summary": "Returns annual rainfall, monthly climate inputs and rainfall-event probabilities for a grid cell.",
+        "parameters": [
+          {
+            "name": "gridCell",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FertiliserApplicationPhysicalInputLookupOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/fertiliser-applications/emission-factors": {
+      "post": {
+        "tags": [
+          "FertiliserApplications"
+        ],
+        "summary": "Resolves N2O-N, monthly NH3-N and reference emission factors as proportions.",
+        "description": "Use the physical-inputs response as PhysicalInputs. Monthly applications must include all twelve months.",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FertiliserApplicationEmissionFactorsRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FertiliserApplicationEmissionFactorsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FertiliserApplicationMitigatedEmissionsFertiliserRequestEmissionFactors"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/fertiliser-applications/emissions": {
+      "post": {
+        "tags": [
+          "FertiliserApplications"
+        ],
+        "summary": "Calculates fertiliser application emissions using the supplied inputs, emission factors and mitigation factors.",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FertiliserApplicationMitigatedEmissionsFertiliserRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FertiliserApplicationMitigatedEmissionsFertiliserRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FertiliserApplicationEmissions"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/cover-crops/emissions-input-helper/{coverCropType}": {
       "get": {
         "tags": [
@@ -425,6 +586,430 @@
         "type": "integer",
         "description": "Cover crop type enumerator"
       },
+      "CropAndGrassFertilisingLocationType": {
+        "type": "integer",
+        "description": "Type of fertiliser applied to crops and grass."
+      },
+      "FertiliserApplicationEmission": {
+        "type": "object",
+        "properties": {
+          "cropAndGrassFertilisingLocationType": {
+            "description": "The crop and grass fertiliser category associated with the emission.",
+            "$ref": "#/components/schemas/CropAndGrassFertilisingLocationType"
+          },
+          "summarisePollutantType": {
+            "$ref": "#/components/schemas/SummarisePollutantType"
+          },
+          "summarisePathwayType": {
+            "$ref": "#/components/schemas/SummarisePathwayType"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/Unit"
+          },
+          "value": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        },
+        "description": "An emission with pollutant, pathway, units, value and fertilising location metadata."
+      },
+      "FertiliserApplicationEmissionFactorsRequest": {
+        "required": [
+          "physicalInputs",
+          "fertiliserType",
+          "total_N_Applied",
+          "fertiliserApplications",
+          "alkalineSoil"
+        ],
+        "type": "object",
+        "properties": {
+          "physicalInputs": {
+            "description": "Physical inputs returned by the physical-inputs endpoint.",
+            "$ref": "#/components/schemas/FertiliserApplicationPhysicalInputLookupOutput"
+          },
+          "fertiliserType": {
+            "$ref": "#/components/schemas/FertiliserType"
+          },
+          "total_N_Applied": {
+            "maximum": 79228162514264337593543950335,
+            "minimum": 0,
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Total N applied across all fertilisers, in kilograms per hectare.",
+            "format": "double"
+          },
+          "fertiliserApplications": {
+            "maxLength": 12,
+            "minLength": 12,
+            "type": "object",
+            "additionalProperties": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            },
+            "description": "Monthly N applications of the selected fertiliser, in kilograms per hectare."
+          },
+          "alkalineSoil": {
+            "type": "boolean",
+            "description": "Whether the soil is alkaline, as defined by the workbook helpers."
+          }
+        },
+        "description": "Inputs needed to resolve fertiliser emission factors using the workbook helpers."
+      },
+      "FertiliserApplicationEmissions": {
+        "type": "object",
+        "properties": {
+          "direct_NH3_N": {
+            "description": "Direct NH3-N, measured as nitrogen in kilograms per hectare.",
+            "$ref": "#/components/schemas/FertiliserApplicationEmission"
+          },
+          "mitigatedDirect_NH3_N": {
+            "description": "Mitigated direct NH3-N, measured as nitrogen in kilograms per hectare.",
+            "$ref": "#/components/schemas/FertiliserApplicationEmission"
+          },
+          "n_Applied": {
+            "description": "Nitrogen applied, in kilograms of nitrogen per hectare.",
+            "$ref": "#/components/schemas/FertiliserApplicationEmission"
+          },
+          "direct_N2O_N": {
+            "description": "Direct N2O-N, measured as nitrogen in kilograms per hectare.",
+            "$ref": "#/components/schemas/BaseEmission"
+          },
+          "indirectLeaching_N2O_N": {
+            "description": "Indirect N2O-N (leached), measured as nitrogen in kilograms per hectare.",
+            "$ref": "#/components/schemas/BaseEmission"
+          },
+          "indirectRedeposition_N2O_N": {
+            "description": "Indirect N2O-N (Redeposition), measured as nitrogen in kilograms per hectare.",
+            "$ref": "#/components/schemas/BaseEmission"
+          },
+          "mitigatedDirect_NO3_N": {
+            "description": "Direct NO3-N (leached), measured as nitrogen in kilograms per hectare.",
+            "$ref": "#/components/schemas/BaseEmission"
+          },
+          "direct_NO_N": {
+            "description": "Direct NO-N, measured as nitrogen in kilograms per hectare.",
+            "$ref": "#/components/schemas/BaseEmission"
+          },
+          "direct_N2_N": {
+            "description": "Direct N2-N, measured as nitrogen in kilograms per hectare.",
+            "$ref": "#/components/schemas/BaseEmission"
+          }
+        },
+        "description": "Core fertiliser application emissions and nitrogen applied.\r\nUsed for both mitigated and unmitigated fertiliser application calculations.\r\nThe nitrogen-applied output represents applied nitrogen rather than pollutant emissions."
+      },
+      "FertiliserApplicationMitigatedEmissionsFertiliserRequest": {
+        "required": [
+          "inputs",
+          "emissionFactors",
+          "mitigationFactors"
+        ],
+        "type": "object",
+        "properties": {
+          "inputs": {
+            "description": "Application and environmental inputs for the calculation.",
+            "$ref": "#/components/schemas/FertiliserApplicationMitigatedEmissionsFertiliserRequestInputs"
+          },
+          "emissionFactors": {
+            "description": "Resolved emission factors and model uncertainties.",
+            "$ref": "#/components/schemas/FertiliserApplicationMitigatedEmissionsFertiliserRequestEmissionFactors"
+          },
+          "mitigationFactors": {
+            "description": "Resolved mitigation multipliers for the calculation.",
+            "$ref": "#/components/schemas/FertiliserApplicationMitigatedEmissionsFertiliserRequestMitigationFactors"
+          }
+        },
+        "description": "Request for FertiliserApplication.MitigatedEmissionsFertiliser with lookup values supplied directly."
+      },
+      "FertiliserApplicationMitigatedEmissionsFertiliserRequestEmissionFactors": {
+        "required": [
+          "noNRatio",
+          "n2NRatio",
+          "n2O_N_EmissionFactor",
+          "fracLeach",
+          "ipccEf1",
+          "ipccEf4",
+          "ipccEf5",
+          "nH3_N_MonthlyEmissionFactor"
+        ],
+        "type": "object",
+        "properties": {
+          "noNRatio": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Ratio of NO-N to direct N2O-N, resolved from CropLookup.RetrieveRatioNON.",
+            "format": "double"
+          },
+          "n2NRatio": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Ratio of N2-N to direct N2O-N, resolved from CropLookup.RetrieveRatioN2N.",
+            "format": "double"
+          },
+          "n2O_N_EmissionFactor": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "fracLeach": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Nitrogen leached as nitrate, as a percentage, resolved from CropLookup.RetrieveFracLeach.",
+            "format": "double"
+          },
+          "ipccEf1": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "ipccEf4": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Indirect N2O-N emission factor for volatilisation, as a percentage, resolved from CropLookup.RetrieveIPCCEmissionFactor4.",
+            "format": "double"
+          },
+          "ipccEf5": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Indirect N2O-N emission factor for leaching, as a percentage, resolved from CropLookup.RetrieveIPCCEmissionFactor5.",
+            "format": "double"
+          },
+          "nH3_N_MonthlyEmissionFactor": {
+            "maxLength": 12,
+            "minLength": 12,
+            "type": "object",
+            "additionalProperties": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          }
+        },
+        "description": "Values resolved from CropLookup for the selected fertiliser.\r\nFixed FertiliserEquationParameters constants remain part of the equations."
+      },
+      "FertiliserApplicationMitigatedEmissionsFertiliserRequestInputs": {
+        "required": [
+          "fertiliserType",
+          "fertiliserApplications",
+          "totalNApplied",
+          "acidicSoil",
+          "annualAverageRainfall",
+          "monthlyTemperatures",
+          "rainfallEventProbabilities"
+        ],
+        "type": "object",
+        "properties": {
+          "fertiliserType": {
+            "description": "Fertiliser type used to select the nitrous oxide model and ammonia modifications.",
+            "$ref": "#/components/schemas/FertiliserType"
+          },
+          "fertiliserApplications": {
+            "maxLength": 12,
+            "minLength": 12,
+            "type": "object",
+            "additionalProperties": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            },
+            "description": "Monthly applications of this fertiliser, in kg N/ha, ordered January to December."
+          },
+          "totalNApplied": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Total annual nitrogen applied across all fertiliser types, in kg N/ha.",
+            "format": "double"
+          },
+          "acidicSoil": {
+            "type": "boolean",
+            "description": "Whether soil pH is below 7, used in the ammonium sulphate/diammonium phosphate ammonia modification."
+          },
+          "annualAverageRainfall": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Annual average rainfall in mm, resolved from PhysicalLookup.RetrieveAnnualAverageRainfall; used by the non-urea model.",
+            "format": "double"
+          },
+          "monthlyTemperatures": {
+            "maxItems": 12,
+            "minItems": 12,
+            "type": "array",
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            },
+            "description": "Monthly mean temperatures in degrees Celsius, ordered January to December, resolved from PhysicalLookup.RetrieveMonthlyTemperature."
+          },
+          "rainfallEventProbabilities": {
+            "maxItems": 6,
+            "minItems": 6,
+            "type": "array",
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            },
+            "description": "Rainfall-event probabilities for days 1 to 6 after application, in that order, resolved from PhysicalLookup.RetrieveRainfallEventProbability."
+          }
+        },
+        "description": "Application inputs and environmental values required by the legacy calculation and its called functions.\r\nGrid-square identifiers are omitted because their lookup results are supplied directly."
+      },
+      "FertiliserApplicationMitigatedEmissionsFertiliserRequestMitigationFactors": {
+        "required": [
+          "factorNitrousOxide",
+          "n2O_ReductionFactor",
+          "leachingReductionFactor"
+        ],
+        "type": "object",
+        "properties": {
+          "factorNitrousOxide": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Final direct nitrous oxide multiplier from CalculateMitigation: 1 means no reduction; 0.8 means a 20% reduction.",
+            "format": "double"
+          },
+          "n2O_ReductionFactor": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "leachingReductionFactor": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        },
+        "description": "Final combined multipliers resolved from MitigationMethodLookup.CalculateMitigation.\r\nOnly the three multipliers consumed by the fertiliser calculation are included."
+      },
+      "FertiliserApplicationPhysicalInputLookupOutput": {
+        "required": [
+          "gridCell",
+          "annualAverageRainfall",
+          "monthlyTemperatures",
+          "monthlyRainfall",
+          "rainfallEventProbabilities"
+        ],
+        "type": "object",
+        "properties": {
+          "gridCell": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "annualAverageRainfall": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Annual average rainfall in millimetres.",
+            "format": "double"
+          },
+          "monthlyTemperatures": {
+            "type": "object",
+            "additionalProperties": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            },
+            "description": "Monthly mean temperatures in degrees Celsius, keyed by month."
+          },
+          "monthlyRainfall": {
+            "type": "object",
+            "additionalProperties": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            },
+            "description": "Monthly rainfall in millimetres, keyed by month."
+          },
+          "rainfallEventProbabilities": {
+            "type": "array",
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            },
+            "description": "Rainfall-event probabilities as proportions for days one to six after application."
+          }
+        },
+        "description": "Grid-cell climate inputs used by the fertiliser workbook's emission-factor helpers."
+      },
+      "FertiliserType": {
+        "type": "integer",
+        "description": "Enumerator for Fertiliser type\r\nIndices run from 1 to 6 for Urea, Ammonium Nitrate, Urea Ammonium Nitrate, Calcium Ammonium Nitrate,\r\nAmmonium Sulphate or Diammonium Phosphate and Other Nitrogen Containing Fertilisers (including blends)"
+      },
       "InputHelper": {
         "type": "object",
         "properties": {
@@ -479,6 +1064,9 @@
     }
   },
   "tags": [
+    {
+      "name": "FertiliserApplications"
+    },
     {
       "name": "CoverCrops"
     },
