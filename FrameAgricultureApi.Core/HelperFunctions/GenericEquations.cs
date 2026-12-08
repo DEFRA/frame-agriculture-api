@@ -10,17 +10,17 @@ public static class GenericEquations
     /// <summary>
     /// Calculates a decimal emission using a percentage factor and percentage uncertainty.
     /// </summary>
-    public static decimal EmissionPercentageFactor(decimal source, decimal emissionFactor, decimal uncertainty = CalculationConstants.FullPercentage)
+    public static decimal EmissionPercentageFactor(decimal source, decimal emissionFactor)
     {
-        return source * (emissionFactor * CalculationConstants.PercentageToProportion) * (uncertainty * CalculationConstants.PercentageToProportion);
+        return source * emissionFactor;
     }
 
     /// <summary>
     /// Calculates a decimal emission using a proportional factor and percentage uncertainty.
     /// </summary>
-    public static decimal EmissionProportionFactor(decimal source, decimal emissionFactor, decimal uncertainty = CalculationConstants.FullPercentage)
+    public static decimal EmissionProportionFactor(decimal source, decimal emissionFactor)
     {
-        return source * emissionFactor * (uncertainty * CalculationConstants.PercentageToProportion);
+        return source * emissionFactor;
     }
 
     /// <summary>
@@ -30,9 +30,9 @@ public static class GenericEquations
     /// <param name="emissionFactor">Emission factor as a percentage</param>
     /// <param name="uncertainty">Uncertainty associated with emissions as a percentage</param>
     /// <returns>kg (N2O-N, NH4, CH4, etc) emitted</returns>
-    public static double EmissionPercentageFactor(double source, double emissionFactor, double uncertainty = (double)CalculationConstants.FullPercentage)
+    public static double EmissionPercentageFactor(double source, double emissionFactor)
     {
-        return source * (emissionFactor * (double)CalculationConstants.PercentageToProportion) * (uncertainty * (double)CalculationConstants.PercentageToProportion);
+        return source * emissionFactor;
     }
     /// <summary>
     /// Generic Emission Equation
@@ -41,9 +41,9 @@ public static class GenericEquations
     /// <param name="emissionFactor">Emission factor as a proportion</param>
     /// <param name="uncertainty">Uncertainty associated with emissions as a percentage</param>
     /// <returns>kg (N2O-N, NH4, CH4, etc) emitted</returns>
-    public static double EmissionProportionFactor(double source, double emissionFactor, double uncertainty = (double)CalculationConstants.FullPercentage)
+    public static double EmissionProportionFactor(double source, double emissionFactor)
     {
-        return source * emissionFactor * (uncertainty * (double)CalculationConstants.PercentageToProportion);
+        return source * emissionFactor;
     }
 
     /// <summary>
