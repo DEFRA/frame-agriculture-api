@@ -1,75 +1,67 @@
 using FrameAgricultureApi.ComponentLogic.CoverCropComponent;
-using FrameAgricultureApi.Core.Enums;
 using FrameAgricultureApi.Core.Outputs;
-using FrameAgricultureApi.Infrastructure;
-using FrameAgricultureApi.Infrastructure.Entities;
-using MongoDB.Bson;
-using MongoDB.Bson.Serialization;
-using MongoDB.Driver;
-using NSubstitute;
 
 namespace FrameAgricultureApi.Test.ComponentTests;
 
 /// <summary>
-/// Regression tests for cover crop emissions grouped by pollutant and pathway.
+/// Checks the populated scenario in FRAME-Ag_Assurance_CoverCrops_V0.xlsx,
+/// sheet CoverCrop_EmissionsFromN_return. Inputs and expected outputs are taken directly from its cells.
 /// </summary>
 public class CoverCropTests
 {
-    /// <summary>
-    /// Replays the legacy All cover crop scenario using values resolved from its lookup collections.
-    /// </summary>
-    [Fact]
-    public void AllCoverCropEmissions_MatchLegacyExpectedOutputs()
+    // Cell, output property and expected value. Decimal values omit Excel's binary rounding artefacts.
+    public static TheoryData<string, string, decimal> WorkbookOutputs => new()
     {
-        // Values queried from FRAMESeparatedByLUT for the legacy CoverCropType.All scenario.
+        { "D20", nameof(CoverCropEmissions.N), 77m },
+        { "D22", nameof(CoverCropEmissions.Direct_N2O_N), 0.77m },
+        { "D24", nameof(CoverCropEmissions.Direct_NO_N), 0.308m },
+        { "D26", nameof(CoverCropEmissions.Direct_N2_N), 2.31m },
+        { "D29", nameof(CoverCropEmissions.Unmitigated_NO3_N_Leached), 23.1m },
+        { "D30", nameof(CoverCropEmissions.MitigatedDirect_NO3_N), 12.705m },
+        { "D32", nameof(CoverCropEmissions.IndirectLeaching_N2O_N), 0.0952875m },
+        { "D34", nameof(CoverCropEmissions.IndirectRedeposition_N2O_N), 0.004312m },
+    };
+
+    [Theory]
+    [MemberData(nameof(WorkbookOutputs))]
+    public void CoverCropEmissions_MatchesWorkbookOutput(string cell, string outputProperty, decimal expected)
+    {
         var request = new CoverCropRequest
         {
-            // CoverCrop: Cover Crop Type = All, Item = N return.
             CoverCropInputs = new CoverCropInputs
             {
-                N_Return = 77m
+                N_Return = 77m // D3: kg N/ha.
             },
-            // Fertiliser_RatioEFs: IPCCEF1, IPCCEF4, IPCCEF5, FracLeach, Ratio_NON, Ratio_N2N.
             CoverCropEmissionFactors = new CoverCropEmissionFactors
             {
-                IpccEf1 = 1m,
-                IpccEf4 = 1.4m,
-                IpccEf5 = 0.75m,
-                FracLeach = 30m,
-                NO_N_ratio = 0.4m,
-                N2_N_ratio = 3m
+                IpccEf1 = 0.01m, // D6.
+                IpccEf4 = 0.014m, // D7.
+                IpccEf5 = 0.0075m, // D8.
+                FracLeach = 0.3m, // D9: proportion.
+                NO_N_ratio = 0.4m, // D10.
+                N2_N_ratio = 3m // D11.
             },
-            // CoverCrop: Cover Crop Type = All, Item = Frac Leach reduction.
             CoverCropMitigationFactors = new CoverCropMitigationFactors
             {
-                FracLeachReduction = 45m
+                FracLeachReduction = 0.45m // D14: proportion.
             }
         };
-        var component = new CoverCropsComponent();
 
-        var actualEmissions = component.CoverCropEmissions(request);
+        var emissions = new CoverCropsComponent().CoverCropEmissions(request);
+        var actual = outputProperty switch
+        {
+            nameof(CoverCropEmissions.N) => emissions.N.Value,
+            nameof(CoverCropEmissions.Direct_N2O_N) => emissions.Direct_N2O_N.Value,
+            nameof(CoverCropEmissions.Direct_NO_N) => emissions.Direct_NO_N.Value,
+            nameof(CoverCropEmissions.Direct_N2_N) => emissions.Direct_N2_N.Value,
+            nameof(CoverCropEmissions.Unmitigated_NO3_N_Leached) => emissions.Unmitigated_NO3_N_Leached.Value,
+            nameof(CoverCropEmissions.MitigatedDirect_NO3_N) => emissions.MitigatedDirect_NO3_N.Value,
+            nameof(CoverCropEmissions.IndirectLeaching_N2O_N) => emissions.IndirectLeaching_N2O_N.Value,
+            nameof(CoverCropEmissions.IndirectRedeposition_N2O_N) => emissions.IndirectRedeposition_N2O_N.Value,
+            _ => throw new ArgumentOutOfRangeException(nameof(outputProperty), outputProperty, "Unknown workbook output.")
+        };
 
-        // Check unrounded values to verify decimal arithmetic before comparing legacy rounded results.
-        Assert.Equal(0.0952875m, actualEmissions.IndirectLeaching_N2O_N.Value);
-
-        // Legacy expected values, compared as decimals with midpoint rounding away from zero.
-        Assert.Multiple(
-            () => AssertEmissionEqual(77m, actualEmissions.N.Value),
-            () => AssertEmissionEqual(0.77m, actualEmissions.Direct_N2O_N.Value),
-            () => AssertEmissionEqual(12.705m, actualEmissions.MitigatedDirect_NO3_N.Value),
-            () => AssertEmissionEqual(0.0953m, actualEmissions.IndirectLeaching_N2O_N.Value),
-            () => AssertEmissionEqual(0.3080m, actualEmissions.Direct_NO_N.Value),
-            () => AssertEmissionEqual(2.31m, actualEmissions.Direct_N2_N.Value),
-            () => AssertEmissionEqual(0.004312m, actualEmissions.IndirectRedeposition_N2O_N.Value)
-        );
-    }
-
-
-    private static void AssertEmissionEqual(decimal expected, decimal? actual)
-    {
-        Assert.NotNull(actual);
-        Assert.Equal(
-            decimal.Round(expected, 4, MidpointRounding.AwayFromZero),
-            decimal.Round(actual.Value, 4, MidpointRounding.AwayFromZero));
+        Assert.True(expected == actual,
+            $"CoverCrop_EmissionsFromN_return!{cell} ({outputProperty}): expected {expected}, actual {actual}.");
     }
 }
