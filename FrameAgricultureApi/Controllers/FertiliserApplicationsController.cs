@@ -3,13 +3,13 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace FrameAgricultureApi;
 
-[Route("api/fertiliser-application")]
+[Route("api/fertiliser-applications")]
 [ApiController]
-public class FertiliserApplicationController : ControllerBase
+public class FertiliserApplicationsController : ControllerBase
 {
     private readonly FertiliserApplicationComponent _fertiliserApplication;
 
-    public FertiliserApplicationController(FertiliserApplicationComponent fertiliserApplicationComponent)
+    public FertiliserApplicationsController(FertiliserApplicationComponent fertiliserApplicationComponent)
     {
         _fertiliserApplication = fertiliserApplicationComponent;
     }
