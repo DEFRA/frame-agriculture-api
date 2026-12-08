@@ -83,6 +83,7 @@ static void ConfigureServices(WebApplicationBuilder builder)
     services.AddScoped<CoverCropsComponent>();
     services.AddScoped<FertiliserApplicationComponent>();
     services.AddScoped<CoverCropInputLookup>();
+    services.AddScoped<FertiliserApplicationInputLookup>();
 
     ConfigureHeaderPropagation(services, configuration);
     ConfigureHttpClients(services);

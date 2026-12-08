@@ -12,6 +12,49 @@ namespace FrameAgricultureApi.ComponentLogic.FertiliserApplication;
 public static class FertiliserEquations
 {
     /// <summary>
+    /// Calculates the workbook's proportional N2O-N factor after background removal and transformation scaling.
+    /// Zero total N returns zero because there is no fertiliser application to allocate emissions to.
+    /// </summary>
+    public static decimal Calculate_N2O_N_EmissionFactor(decimal total_N_Applied, decimal annualAverageRainfall,
+        FertiliserType fertiliserType)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(total_N_Applied);
+        ArgumentOutOfRangeException.ThrowIfNegative(annualAverageRainfall);
+        if (!Enum.IsDefined(fertiliserType) || fertiliserType == FertiliserType.Unfertilised)
+        {
+            throw new ArgumentOutOfRangeException(nameof(fertiliserType), fertiliserType, "Unsupported fertiliser type.");
+        }
+
+        if (total_N_Applied == 0m)
+        {
+            return 0m;
+        }
+
+        var emissions = fertiliserType is FertiliserType.Urea or FertiliserType.UreaAmmoniumNitrate
+            ? Calculate_N2O_N_UreaBasedFertiliser(total_N_Applied)
+            : (N2O_N_Other(annualAverageRainfall, total_N_Applied) - N2O_N_Other(annualAverageRainfall))
+                * FertiliserEquationParameters.n20N_Other_logNormalTransformScalar;
+
+        return emissions / total_N_Applied;
+    }
+
+    /// <summary>
+    /// Calculates the workbook's monthly NH3 factor as a proportion.
+    /// The helper sheets replace the factor with 1.8% when soil is not alkaline or the fertiliser is
+    /// ammonium sulphate/diammonium phosphate. The final helper factor excludes the emission scalar of 0.94.
+    /// </summary>
+    public static decimal CalculateProportional_NH3_EmissionFactor(decimal rate_N, decimal monthlyTemperature,
+        bool alkalineSoil, decimal[] rainfallEventProbabilities, FertiliserType fertiliserType)
+    {
+        var percentageFactor = !alkalineSoil || fertiliserType == FertiliserType.AmmoniumSulphate_DiammoniumPhosphate
+            ? FertiliserEquationParameters.NH3_AcidicSoilEmissionFactor
+            : CalculateFertiliser_NH3_EmissionFactor(rate_N, monthlyTemperature, false,
+                rainfallEventProbabilities, fertiliserType);
+
+        return percentageFactor * CalculationConstants.PercentageToProportion;
+    }
+
+    /// <summary>
     /// Returns the combined fertiliser mitigation multipliers for the selected methods and lookup identifiers.
     /// </summary>
     /// <param name="mitigationMethods">Selected mitigation method identifiers.</param>
