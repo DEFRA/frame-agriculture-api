@@ -74,7 +74,7 @@ public static class HelperFunctions
     /// </summary>
     /// <param name="input">Value ot be converted</param>
     /// <returns>Converted value</returns>
-    public static double DailyToMonthlyConverter(double input)
+    public static decimal DailyToMonthlyConverter(decimal input)
     {
         return input * CalculationConstants.DaysPerYear / CalculationConstants.MonthsPerYear;
     }
@@ -84,7 +84,7 @@ public static class HelperFunctions
     /// </summary>
     /// <param name="input">Value ot be converted</param>
     /// <returns>Converted value</returns>
-    public static double DailyToAnnualConverter(double input)
+    public static decimal DailyToAnnualConverter(decimal input)
     {
         return input * CalculationConstants.DaysPerYear;
     }
