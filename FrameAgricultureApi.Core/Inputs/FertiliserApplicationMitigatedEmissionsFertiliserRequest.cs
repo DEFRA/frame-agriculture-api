@@ -46,7 +46,7 @@ public class FertiliserApplicationMitigatedEmissionsFertiliserRequestInputs
     [Required]
     [MinLength(12)]
     [MaxLength(12)]
-    public required decimal[] FertiliserApplications { get; set; }
+    public required Dictionary<Month, decimal> FertiliserApplications { get; set; }
 
     /// <summary>
     /// Total annual nitrogen applied across all fertiliser types, in kg N/ha.
@@ -129,6 +129,8 @@ public class FertiliserApplicationMitigatedEmissionsFertiliserRequestEmissionFac
     public required decimal IpccEf5 { get; set; }
 
     [Required]
+    [MinLength(12)]
+    [MaxLength(12)]
     public required Dictionary<Month, decimal> NH3_N_MonthlyEmissionFactor { get; set; }
 }
 
