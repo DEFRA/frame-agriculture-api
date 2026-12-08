@@ -49,12 +49,9 @@ public static class FertiliserFunctions
     }
 
     /// <summary>Calculates kg N2O-N from non-urea fertilisers after removing background emissions.</summary>
-    public static decimal Calculate_N2O_N_NonUreaBasedFertiliser(decimal rate_N, decimal annualAverageRainfall)
+    public static decimal Calculate_N2O_N_NonUreaBasedFertiliser(decimal rate_N, decimal EmissionFactor_N2O_N)
     {
-        var withFertiliser = FertiliserEquations.N2O_N_Other(annualAverageRainfall, rate_N);
-        var withoutFertiliser = FertiliserEquations.N2O_N_Other(annualAverageRainfall, 0m);
-
-        return (withFertiliser - withoutFertiliser) * FertiliserEquationParameters.n20N_Other_logNormalTransformScalar;
+        return rate_N * EmissionFactor_N2O_N;
     }
 
     /// <summary>

@@ -51,7 +51,7 @@ public class FertiliserApplicationComponent
         {
             mitigatedEmissions.Direct_N2O_N.Value = FertiliserFunctions.Calculate_N2O_N_NonUreaBasedFertiliser(
                 request.Inputs.Total_N_Applied,
-                request.Inputs.AnnualAverageRainfall
+                request.EmissionFactors.N2O_N_EmissionFactor
             )
             * (1.00m - request.MitigationFactors.N2O_ReductionFactor);
         }
