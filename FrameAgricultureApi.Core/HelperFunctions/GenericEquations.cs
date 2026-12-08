@@ -24,35 +24,12 @@ public static class GenericEquations
     }
 
     /// <summary>
-    /// Generic Emission Equation
-    /// </summary>
-    /// <param name="source">Amount of source (N, Carbon, etc) from which to calculate emission (kg)</param>
-    /// <param name="emissionFactor">Emission factor as a percentage</param>
-    /// <param name="uncertainty">Uncertainty associated with emissions as a percentage</param>
-    /// <returns>kg (N2O-N, NH4, CH4, etc) emitted</returns>
-    public static double EmissionPercentageFactor(double source, double emissionFactor)
-    {
-        return source * emissionFactor;
-    }
-    /// <summary>
-    /// Generic Emission Equation
-    /// </summary>
-    /// <param name="source">Amount of source (N, Carbon, etc) from which to calculate emission (kg)</param>
-    /// <param name="emissionFactor">Emission factor as a proportion</param>
-    /// <param name="uncertainty">Uncertainty associated with emissions as a percentage</param>
-    /// <returns>kg (N2O-N, NH4, CH4, etc) emitted</returns>
-    public static double EmissionProportionFactor(double source, double emissionFactor)
-    {
-        return source * emissionFactor;
-    }
-
-    /// <summary>
     /// Generic ratio equation
     /// </summary>
     /// <param name="source">kg source</param>
     /// <param name="ratio">ratio of source to output</param>
     /// <returns>kg output</returns>
-    public static double SourceOutputRatio(double source, double ratio) { return source * ratio; }
+    public static decimal SourceOutputRatio(decimal source, decimal ratio) { return source * ratio; }
     /// <summary>
     /// Equation to calculate Y for simple regression line Y = mX + C
     /// </summary>
@@ -60,7 +37,7 @@ public static class GenericEquations
     /// <param name="m">the gradient or slope of the line</param>
     /// <param name="x">the X value or variable value</param>
     /// <returns></returns>
-    public static double SimpleLinear(double c, double m, double x)
+    public static decimal SimpleLinear(decimal c, decimal m, decimal x)
     {
         return ((m * x) + c);
     }
@@ -72,8 +49,8 @@ public static class GenericEquations
     /// <param name="conversionFactor_CH4">Methane conversion factor for excreta or manure</param>
     /// <param name="m3ToKg">Conversion factor to convert m3 to kg</param>
     /// <returns>Methane emission (CH4) in kg per unit time</returns>
-    public static double ManureManagement_CH4(double volatileSolids, double b0, double conversionFactor_CH4, double m3ToKg)
+    public static decimal ManureManagement_CH4(decimal volatileSolids, decimal b0, decimal conversionFactor_CH4, decimal m3ToKg)
     {
-        return volatileSolids * b0 * conversionFactor_CH4 * m3ToKg * (double)CalculationConstants.PercentageToProportion;
+        return volatileSolids * b0 * conversionFactor_CH4 * m3ToKg * CalculationConstants.PercentageToProportion;
     }
 }
