@@ -1,3 +1,5 @@
+using FrameAgricultureApi.Core.Enums;
+
 namespace FrameAgricultureApi.Core.Constants;
 
 /// <summary>
@@ -5,6 +7,11 @@ namespace FrameAgricultureApi.Core.Constants;
 /// </summary>
 public static class CalculationConstants
 {
+    /// <summary>
+    /// Months of the year ordered January to December.
+    /// </summary>
+    public static IReadOnlyList<Month> MonthsOfYear { get; } = Array.AsReadOnly(Enum.GetValues<Month>());
+
     /// <summary>
     /// Number of days in a week.
     /// </summary>
