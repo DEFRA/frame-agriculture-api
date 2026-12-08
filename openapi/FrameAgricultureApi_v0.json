@@ -299,15 +299,15 @@
             "description": "Direct N2O-N, measured as nitrogen in kilograms per hectare.",
             "$ref": "#/components/schemas/BaseEmission"
           },
-          "indirect_N2O_N_Leached": {
+          "indirectLeaching_N2O_N": {
             "description": "Indirect N2O-N (leached), measured as nitrogen in kilograms per hectare.",
             "$ref": "#/components/schemas/BaseEmission"
           },
-          "indirect_N2O_N_Redeposition": {
+          "indirectRedeposition_N2O_N": {
             "description": "Indirect N2O-N (Redeposition), measured as nitrogen in kilograms per hectare.",
             "$ref": "#/components/schemas/BaseEmission"
           },
-          "mitigated_NO3_N_Leached": {
+          "mitigatedDirect_NO3_N": {
             "description": "Direct NO3-N (leached), measured as nitrogen in kilograms per hectare.",
             "$ref": "#/components/schemas/BaseEmission"
           },

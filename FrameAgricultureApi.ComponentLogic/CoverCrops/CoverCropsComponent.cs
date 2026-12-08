@@ -22,11 +22,11 @@ public class CoverCropsComponent
 
         myEmissions.N.Value = N_Return;
         myEmissions.Direct_N2O_N.Value = direct_N2O_N;
-        myEmissions.Mitigated_NO3_N_Leached.Value = direct_NO3_N_Leached;
-        myEmissions.Indirect_N2O_N_Leached.Value = GenericEquations.EmissionPercentageFactor(direct_NO3_N_Leached, factors.IpccEf5);
+        myEmissions.MitigatedDirect_NO3_N.Value = direct_NO3_N_Leached;
+        myEmissions.IndirectLeaching_N2O_N.Value = GenericEquations.EmissionPercentageFactor(direct_NO3_N_Leached, factors.IpccEf5);
         myEmissions.Direct_NO_N.Value = direct_NO_N;
         myEmissions.Direct_N2_N.Value = GenericEquations.EmissionProportionFactor(direct_N2O_N, factors.N2_N_ratio);
-        myEmissions.Indirect_N2O_N_Redeposition.Value = GenericEquations.EmissionPercentageFactor(direct_NO_N, factors.IpccEf4);
+        myEmissions.IndirectRedeposition_N2O_N.Value = GenericEquations.EmissionPercentageFactor(direct_NO_N, factors.IpccEf4);
 
         return myEmissions;
     }

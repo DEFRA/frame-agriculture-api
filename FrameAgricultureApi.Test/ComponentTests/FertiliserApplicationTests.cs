@@ -83,11 +83,11 @@ public class FertiliserApplicationTests
             Direct_N2O_N = { Value = 1.0814m },
             Direct_NH3_N = { Value = 34.70474m },
             MitigatedDirect_NH3_N = { Value = 10.41142m },
-            Mitigated_NO3_N_Leached = { Value = 75.00000m },
+            MitigatedDirect_NO3_N = { Value = 75.00000m },
             Direct_NO_N = { Value = 0.43256m },
             Direct_N2_N = { Value = 3.24419m },
-            Indirect_N2O_N_Leached = { Value = 0.56250m },
-            Indirect_N2O_N_Redeposition = { Value = 0.15182m }
+            IndirectLeaching_N2O_N = { Value = 0.56250m },
+            IndirectRedeposition_N2O_N = { Value = 0.15182m }
         };
         // Monthly direct NH3-N expectations when monthly outputs are exposed:
         // April = 12.59538, September = 10.78893, November = 11.32042; other months = 0.
@@ -159,11 +159,11 @@ public class FertiliserApplicationTests
             Direct_N2O_N = { Value = 3.7246m },
             Direct_NH3_N = { Value = 4.23000m },
             MitigatedDirect_NH3_N = { Value = 4.23000m },
-            Mitigated_NO3_N_Leached = { Value = 75.00000m },
+            MitigatedDirect_NO3_N = { Value = 75.00000m },
             Direct_NO_N = { Value = 1.48983m },
             Direct_N2_N = { Value = 11.17375m },
-            Indirect_N2O_N_Leached = { Value = 0.56250m },
-            Indirect_N2O_N_Redeposition = { Value = 0.08008m }
+            IndirectLeaching_N2O_N = { Value = 0.56250m },
+            IndirectRedeposition_N2O_N = { Value = 0.08008m }
         };
         // Monthly direct NH3-N expectations when monthly outputs are exposed:
         // April = 1.69200, September = 0.84600, November = 1.69200; other months = 0.
@@ -235,11 +235,11 @@ public class FertiliserApplicationTests
             Direct_N2O_N = { Value = 1.0814m },
             Direct_NH3_N = { Value = 17.73798m },
             MitigatedDirect_NH3_N = { Value = 9.93327m },
-            Mitigated_NO3_N_Leached = { Value = 75.00000m },
+            MitigatedDirect_NO3_N = { Value = 75.00000m },
             Direct_NO_N = { Value = 0.43256m },
             Direct_N2_N = { Value = 3.24419m },
-            Indirect_N2O_N_Leached = { Value = 0.56250m },
-            Indirect_N2O_N_Redeposition = { Value = 0.14512m }
+            IndirectLeaching_N2O_N = { Value = 0.56250m },
+            IndirectRedeposition_N2O_N = { Value = 0.14512m }
         };
         // Monthly direct NH3-N expectations when monthly outputs are exposed:
         // April = 6.43764, September = 5.51434, November = 5.78599; other months = 0.
@@ -262,10 +262,10 @@ public class FertiliserApplicationTests
             () => Assert.Equal(expected.Direct_N2O_N.Value, actual.Direct_N2O_N.Value, 4),
             () => Assert.Equal(expected.Direct_NH3_N.Value, actual.Direct_NH3_N.Value, 5),
             () => Assert.Equal(expected.MitigatedDirect_NH3_N.Value, actual.MitigatedDirect_NH3_N.Value, 5),
-            () => Assert.Equal(expected.Mitigated_NO3_N_Leached.Value, actual.Mitigated_NO3_N_Leached.Value, 5),
+            () => Assert.Equal(expected.MitigatedDirect_NO3_N.Value, actual.MitigatedDirect_NO3_N.Value, 5),
             () => Assert.Equal(expected.Direct_NO_N.Value, actual.Direct_NO_N.Value, 5),
             () => Assert.Equal(expected.Direct_N2_N.Value, actual.Direct_N2_N.Value, 5),
-            () => Assert.Equal(expected.Indirect_N2O_N_Leached.Value, actual.Indirect_N2O_N_Leached.Value, 5),
-            () => Assert.Equal(expected.Indirect_N2O_N_Redeposition.Value, actual.Indirect_N2O_N_Redeposition.Value, 5));
+            () => Assert.Equal(expected.IndirectLeaching_N2O_N.Value, actual.IndirectLeaching_N2O_N.Value, 5),
+            () => Assert.Equal(expected.IndirectRedeposition_N2O_N.Value, actual.IndirectRedeposition_N2O_N.Value, 5));
     }
 }

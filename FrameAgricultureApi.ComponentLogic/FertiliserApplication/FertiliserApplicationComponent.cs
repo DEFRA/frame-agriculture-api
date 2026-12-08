@@ -71,15 +71,15 @@ public class FertiliserApplicationComponent
         mitigatedEmissions.Direct_N2_N.Value = GenericEquations.EmissionProportionFactor(mitigatedEmissions.Direct_N2O_N.Value, request.EmissionFactors.N2_N_Ratio);
 
         //Calculate NO3-N emissions
-        mitigatedEmissions.Mitigated_NO3_N_Leached.Value = FertiliserEquations.NO3_N_Leached(rateN, request.EmissionFactors.FracLeach);
-        mitigatedEmissions.Mitigated_NO3_N_Leached.Value *= 1.0m - request.MitigationFactors.LeachingReductionFactor;
+        mitigatedEmissions.MitigatedDirect_NO3_N.Value = FertiliserEquations.NO3_N_Leached(rateN, request.EmissionFactors.FracLeach);
+        mitigatedEmissions.MitigatedDirect_NO3_N.Value *= 1.0m - request.MitigationFactors.LeachingReductionFactor;
 
         //Calculate Indirect N2ON from leached NO3
-        mitigatedEmissions.Indirect_N2O_N_Leached.Value = GenericEquations.EmissionPercentageFactor(mitigatedEmissions.Mitigated_NO3_N_Leached.Value, request.EmissionFactors.IpccEf5);
+        mitigatedEmissions.IndirectLeaching_N2O_N.Value = GenericEquations.EmissionPercentageFactor(mitigatedEmissions.MitigatedDirect_NO3_N.Value, request.EmissionFactors.IpccEf5);
 
         //Calculate Indirect N2ON from redeposition
         var source = mitigatedEmissions.Direct_NO_N.Value + mitigatedEmissions.MitigatedDirect_NH3_N.Value;
-        mitigatedEmissions.Indirect_N2O_N_Redeposition.Value = GenericEquations.EmissionPercentageFactor(source, request.EmissionFactors.IpccEf4);
+        mitigatedEmissions.IndirectRedeposition_N2O_N.Value = GenericEquations.EmissionPercentageFactor(source, request.EmissionFactors.IpccEf4);
 
         //Calculate CH4 emissions
         //No methane emissions from fertiliser application
