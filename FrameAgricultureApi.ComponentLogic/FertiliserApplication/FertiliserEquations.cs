@@ -149,6 +149,6 @@ public static class FertiliserEquations
     {
         return Math.Min(CalculationConstants.FullPercentage,
             Math.Max(0m, NH3_EmissionFactor * FertiliserEquationParameters.NH3_EmissionFactorScalar))
-            * CalculationConstants.PercentageToProportion * rate_N;
+            * rate_N;
     }
 }
