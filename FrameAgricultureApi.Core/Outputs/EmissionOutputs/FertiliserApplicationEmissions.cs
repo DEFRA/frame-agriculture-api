@@ -10,23 +10,33 @@ namespace FrameAgricultureApi.Core.Outputs;
 public class FertiliserApplicationEmissions : BaseEmissions
 {
     /// <summary>
-    /// Direct NH3-N, measured as nitrogen in kilograms.
+    /// Direct NH3-N, measured as nitrogen in kilograms per hectare.
     /// </summary>
     public FertiliserApplicationEmission Direct_NH3_N { get; set; } = new()
     {
         SummarisePollutantType = SummarisePollutantType.NH3,
         SummarisePathwayType = SummarisePathwayType.Direct,
-        Unit = Units.Kilogram_NH3_N
+        Unit = Units.Kilogram_NH3_N_PerHectare
     };
 
     /// <summary>
-    /// Nitrogen applied, in kilograms of nitrogen.
+    /// Mitigated direct NH3-N, measured as nitrogen in kilograms per hectare.
+    /// </summary>
+    public FertiliserApplicationEmission MitigatedDirect_NH3_N { get; set; } = new()
+    {
+        SummarisePollutantType = SummarisePollutantType.NH3,
+        SummarisePathwayType = SummarisePathwayType.IndirectDeposition,
+        Unit = Units.Kilogram_NH3_N_PerHectare
+    };
+
+    /// <summary>
+    /// Nitrogen applied, in kilograms of nitrogen per hectare.
     /// </summary>
     public FertiliserApplicationEmission N_Applied { get; set; } = new()
     {
         SummarisePollutantType = SummarisePollutantType.N,
         SummarisePathwayType = SummarisePathwayType.Direct,
-        Unit = Units.Kilogram_N
+        Unit = Units.Kilogram_N_PerHectare
     };
 
     /// <summary>
