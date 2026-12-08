@@ -42,14 +42,14 @@ public class FertiliserApplicationComponent
         //unmitigated
         if (request.Inputs.FertiliserType.Equals(FertiliserType.Urea) || request.Inputs.FertiliserType.Equals(FertiliserType.UreaAmmoniumNitrate))
         {
-            mitigatedEmissions.Direct_N2O_N.Value = FertiliserFunctions.Calculate_N2O_N_UreaBasedFertiliser(
+            mitigatedEmissions.Direct_N2O_N.Value = FertiliserEquations.Calculate_N2O_N_UreaBasedFertiliser(
                 request.Inputs.Total_N_Applied
             )
             * (1.00m - request.MitigationFactors.N2O_ReductionFactor);
         }
         else
         {
-            mitigatedEmissions.Direct_N2O_N.Value = FertiliserFunctions.Calculate_N2O_N_NonUreaBasedFertiliser(
+            mitigatedEmissions.Direct_N2O_N.Value = FertiliserEquations.Calculate_N2O_N_NonUreaBasedFertiliser(
                 request.Inputs.Total_N_Applied,
                 request.EmissionFactors.N2O_N_EmissionFactor
             )

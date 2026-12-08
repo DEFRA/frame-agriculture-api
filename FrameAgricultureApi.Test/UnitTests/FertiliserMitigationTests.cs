@@ -17,7 +17,7 @@ public class FertiliserMitigationTests
         lookup.GetReductionFactors(ComponentType.FertiliserApplication, FertiliserType.Urea,
             MitigationMethod.UreaseInhibitor).Returns(new FertiliserMitigationReductionFactors(50m, 10m, 25m, 20m, 30m));
 
-        var factors = FertiliserFunctions.CalculateMitigation(
+        var factors = FertiliserEquations.CalculateMitigation(
             new List<MitigationMethod> { MitigationMethod.NitrificationInhibitor, MitigationMethod.UreaseInhibitor },
             ComponentType.FertiliserApplication, FertiliserType.Urea, lookup);
 
@@ -33,7 +33,7 @@ public class FertiliserMitigationTests
     {
         var lookup = Substitute.For<IFertiliserMitigationLookup>();
 
-        var factors = FertiliserFunctions.CalculateMitigation(new List<MitigationMethod>(),
+        var factors = FertiliserEquations.CalculateMitigation(new List<MitigationMethod>(),
             ComponentType.FertiliserApplication, FertiliserType.Urea, lookup);
 
         Assert.Equal(1m, factors.NH3_ReductionFactor);

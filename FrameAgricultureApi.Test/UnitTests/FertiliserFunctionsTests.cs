@@ -22,7 +22,7 @@ public class FertiliserFunctionsTests
     [MemberData(nameof(Calculate_N2O_N_UreaBasedFertiliserCases))]
     public void Calculate_N2O_N_UreaBasedFertiliser_AllOutputsCorrect(decimal rate_N, decimal expectedResult)
     {
-        var actualResult = FertiliserFunctions.Calculate_N2O_N_UreaBasedFertiliser(rate_N);
+        var actualResult = FertiliserEquations.Calculate_N2O_N_UreaBasedFertiliser(rate_N);
 
         Assert.Equal(expectedResult, actualResult, 5);
     }
@@ -43,7 +43,7 @@ public class FertiliserFunctionsTests
     [MemberData(nameof(Calculate_N2O_N_NonUreaBasedFertiliserCases))]
     public void Calculate_N2O_N_NonUreaBasedFertiliser_AllOutputsCorrect(decimal rate_N, decimal annualAverageRainfall, decimal expectedResult)
     {
-        var actualResult = FertiliserFunctions.Calculate_N2O_N_NonUreaBasedFertiliser(rate_N, annualAverageRainfall);
+        var actualResult = FertiliserEquations.Calculate_N2O_N_NonUreaBasedFertiliser(rate_N, annualAverageRainfall);
 
         Assert.Equal(expectedResult, actualResult, 5);
     }
@@ -148,7 +148,7 @@ public class FertiliserFunctionsTests
     [MemberData(nameof(CalculateFertiliser_NH3_EmissionFactorCases))]
     public void CalculateFertiliser_NH3_EmissionFactor_AllOutputsCorrect(decimal rate_N, decimal temperatureMonth, bool acidicSoil, decimal[] rainfallEventProbabilities, FertiliserType fertiliser, decimal expectedResult)
     {
-        var actualResult = FertiliserFunctions.CalculateFertiliser_NH3_EmissionFactor(rate_N, temperatureMonth, acidicSoil, rainfallEventProbabilities, fertiliser);
+        var actualResult = FertiliserEquations.CalculateFertiliser_NH3_EmissionFactor(rate_N, temperatureMonth, acidicSoil, rainfallEventProbabilities, fertiliser);
 
         Assert.Equal(expectedResult, actualResult, 5);
     }
