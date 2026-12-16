@@ -1,75 +1,46 @@
 using FrameAgricultureApi.ComponentLogic.CoverCropComponent;
-using FrameAgricultureApi.Core.Enums;
-using FrameAgricultureApi.Core.Outputs;
-using FrameAgricultureApi.Infrastructure;
-using FrameAgricultureApi.Infrastructure.Entities;
-using MongoDB.Bson;
-using MongoDB.Bson.Serialization;
-using MongoDB.Driver;
-using NSubstitute;
 
 namespace FrameAgricultureApi.Test.ComponentTests;
 
 /// <summary>
-/// Regression tests for cover crop emissions grouped by pollutant and pathway.
+/// Checks the populated scenario in FRAME-Ag_Assurance_CoverCrops_V0.xlsx,
+/// sheet CoverCrop_EmissionsFromN_return. Inputs and expected outputs are taken directly from its cells.
 /// </summary>
 public class CoverCropTests
 {
-    /// <summary>
-    /// Replays the legacy All cover crop scenario using values resolved from its lookup collections.
-    /// </summary>
     [Fact]
-    public void AllCoverCropEmissions_MatchLegacyExpectedOutputs()
+    public void CoverCropEmissions_MatchesExpectedOutput()
     {
-        // Values queried from FRAMESeparatedByLUT for the legacy CoverCropType.All scenario.
         var request = new CoverCropRequest
         {
-            // CoverCrop: Cover Crop Type = All, Item = N return.
             CoverCropInputs = new CoverCropInputs
             {
-                N_Return = 77m
+                N_Return = 77m // D3: kg N/ha.
             },
-            // Fertiliser_RatioEFs: IPCCEF1, IPCCEF4, IPCCEF5, FracLeach, Ratio_NON, Ratio_N2N.
             CoverCropEmissionFactors = new CoverCropEmissionFactors
             {
-                IpccEf1 = 1m,
-                IpccEf4 = 1.4m,
-                IpccEf5 = 0.75m,
-                FracLeach = 30m,
-                NO_N_ratio = 0.4m,
-                N2_N_ratio = 3m
+                IpccEf1 = 0.01m, // D6.
+                IpccEf4 = 0.014m, // D7.
+                IpccEf5 = 0.0075m, // D8.
+                FracLeach = 0.3m, // D9: proportion.
+                NO_N_ratio = 0.4m, // D10.
+                N2_N_ratio = 3m // D11.
             },
-            // CoverCrop: Cover Crop Type = All, Item = Frac Leach reduction.
             CoverCropMitigationFactors = new CoverCropMitigationFactors
             {
-                FracLeachReduction = 45m
+                FracLeachReduction = 0.45m // D14: proportion.
             }
         };
-        var component = new CoverCrops();
 
-        var actualEmissions = component.CoverCropEmissions(request);
+        var emissions = new CoverCropsComponent().CoverCropEmissions(request);
 
-        // Check unrounded values to verify decimal arithmetic before comparing legacy rounded results.
-        Assert.Equal(0.0952875m, actualEmissions.Indirect_N2O_N_Leached.Value);
-
-        // Legacy expected values, compared as decimals with midpoint rounding away from zero.
-        Assert.Multiple(
-            () => AssertEmissionEqual(77m, actualEmissions.N.Value),
-            () => AssertEmissionEqual(0.77m, actualEmissions.Direct_N2O_N.Value),
-            () => AssertEmissionEqual(12.705m, actualEmissions.Mitigated_NO3_N_Leached.Value),
-            () => AssertEmissionEqual(0.0953m, actualEmissions.Indirect_N2O_N_Leached.Value),
-            () => AssertEmissionEqual(0.3080m, actualEmissions.Direct_NO_N.Value),
-            () => AssertEmissionEqual(2.31m, actualEmissions.Direct_N2_N.Value),
-            () => AssertEmissionEqual(0.004312m, actualEmissions.Indirect_N2O_N_Redeposition.Value)
-        );
-    }
-
-
-    private static void AssertEmissionEqual(decimal expected, decimal? actual)
-    {
-        Assert.NotNull(actual);
-        Assert.Equal(
-            decimal.Round(expected, 4, MidpointRounding.AwayFromZero),
-            decimal.Round(actual.Value, 4, MidpointRounding.AwayFromZero));
+        Assert.Equal(77m, emissions.N.Value);
+        Assert.Equal(0.77m, emissions.Direct_N2O_N.Value);
+        Assert.Equal(0.308m, emissions.Direct_NO_N.Value);
+        Assert.Equal(2.31m, emissions.Direct_N2_N.Value);
+        Assert.Equal(23.1m, emissions.Unmitigated_NO3_N_Leached.Value);
+        Assert.Equal(12.705m, emissions.MitigatedDirect_NO3_N.Value);
+        Assert.Equal(0.0952875m, emissions.IndirectLeaching_N2O_N.Value);
+        Assert.Equal(0.004312m, emissions.IndirectRedeposition_N2O_N.Value);
     }
 }

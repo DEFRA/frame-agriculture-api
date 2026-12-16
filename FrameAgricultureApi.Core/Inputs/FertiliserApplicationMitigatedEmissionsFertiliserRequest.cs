@@ -46,7 +46,7 @@ public class FertiliserApplicationMitigatedEmissionsFertiliserRequestInputs
     [Required]
     [MinLength(12)]
     [MaxLength(12)]
-    public required decimal[] FertiliserApplications { get; set; }
+    public required Dictionary<Month, decimal> FertiliserApplications { get; set; }
 
     /// <summary>
     /// Total annual nitrogen applied across all fertiliser types, in kg N/ha.
@@ -54,12 +54,6 @@ public class FertiliserApplicationMitigatedEmissionsFertiliserRequestInputs
     [Required]
     [JsonPropertyName("totalNApplied")]
     public required decimal Total_N_Applied { get; set; }
-
-    /// <summary>
-    /// Share of total nitrogen supplied by this fertiliser type, as a percentage (0 to 100).
-    /// </summary>
-    [Required]
-    public required decimal PercentageFertiliserType { get; set; }
 
     /// <summary>
     /// Whether soil pH is below 7, used in the ammonium sulphate/diammonium phosphate ammonia modification.
@@ -97,20 +91,6 @@ public class FertiliserApplicationMitigatedEmissionsFertiliserRequestInputs
 public class FertiliserApplicationMitigatedEmissionsFertiliserRequestEmissionFactors
 {
     /// <summary>
-    /// Additive nitrous oxide model coefficient uncertainty, resolved from CropLookup.Uncertainty_N2ON_FertiliserModelCoefficient; not a percentage multiplier.
-    /// </summary>
-    [Required]
-    [JsonPropertyName("n2ONModelCoefficientUncertainty")]
-    public required decimal N2O_N_ModelCoefficientUncertainty { get; set; }
-
-    /// <summary>
-    /// Additive ammonia emission factor uncertainty in percentage points, resolved from CropLookup.Uncertainty_AmmoniaFertiliserModelCoefficient.
-    /// </summary>
-    [Required]
-    [JsonPropertyName("ammoniaModelCoefficientUncertainty")]
-    public required decimal NH3_ModelCoefficientUncertainty { get; set; }
-
-    /// <summary>
     /// Ratio of NO-N to direct N2O-N, resolved from CropLookup.RetrieveRatioNON.
     /// </summary>
     [Required]
@@ -124,11 +104,17 @@ public class FertiliserApplicationMitigatedEmissionsFertiliserRequestEmissionFac
     [JsonPropertyName("n2NRatio")]
     public required decimal N2_N_Ratio { get; set; }
 
+    [Required]
+    public required decimal N2O_N_EmissionFactor { get; set; }
+
     /// <summary>
     /// Nitrogen leached as nitrate, as a percentage, resolved from CropLookup.RetrieveFracLeach.
     /// </summary>
     [Required]
     public required decimal FracLeach { get; set; }
+
+    [Required]
+    public required decimal IpccEf1 { get; set; }
 
     /// <summary>
     /// Indirect N2O-N emission factor for volatilisation, as a percentage, resolved from CropLookup.RetrieveIPCCEmissionFactor4.
@@ -141,6 +127,11 @@ public class FertiliserApplicationMitigatedEmissionsFertiliserRequestEmissionFac
     /// </summary>
     [Required]
     public required decimal IpccEf5 { get; set; }
+
+    [Required]
+    [MinLength(12)]
+    [MaxLength(12)]
+    public required Dictionary<Month, decimal> NH3_N_MonthlyEmissionFactor { get; set; }
 }
 
 /// <summary>
@@ -154,18 +145,11 @@ public class FertiliserApplicationMitigatedEmissionsFertiliserRequestMitigationF
     /// </summary>
     [Required]
     [JsonPropertyName("factorNitrousOxide")]
-    public required decimal Factor_N2O { get; set; }
+    public required decimal NH3_ReductionFactor { get; set; }
 
-    /// <summary>
-    /// Final direct ammonia multiplier from CalculateMitigation: 1 means no reduction; 0.8 means a 20% reduction.
-    /// </summary>
     [Required]
-    [JsonPropertyName("factorAmmonia")]
-    public required decimal Factor_NH3 { get; set; }
+    public required decimal N2O_ReductionFactor { get; set; }
 
-    /// <summary>
-    /// Final nitrate leaching multiplier from CalculateMitigation: 1 means no reduction; 0.8 means a 20% reduction.
-    /// </summary>
     [Required]
-    public required decimal FactorLeaching { get; set; }
+    public required decimal LeachingReductionFactor { get; set; }
 }

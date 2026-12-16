@@ -25,9 +25,11 @@ public class MongoDbSeeder(IMongoDatabase database)
         await DeleteCollectionDataAsync<ManureManagementYardsLookUpEntity>("ManureManagement_Yards");
         await DeleteCollectionDataAsync<CH4_B0LookUpEntity>("MethaneB0");
         await DeleteCollectionDataAsync<MinorLivestockManureSpreadingLookUpEntity>("MinorLivestockManureSpreading");
+        await DeleteCollectionDataAsync<MitigationConflictsLookUpEntity>("MitigationConflicts");
         await DeleteCollectionDataAsync<OrganicMatterSpreadingLookUpEntity>("OrganicMatterSpreading");
         await DeleteCollectionDataAsync<OutdoorExcretionLookUpEntity>("OutdoorExcretion");
         await DeleteCollectionDataAsync<PigManureSpreadingLookUpEntity>("PigManureSpreading");
+        await DeleteCollectionDataAsync<PhysicalLookUpEntity>("Physical");
         await DeleteCollectionDataAsync<PoultryManureSpreadingLookUpEntity>("PoultryManureSpreading");
         await DeleteCollectionDataAsync<ResidueMitigationLookUpEntity>("ResidueMitigation");
         await DeleteCollectionDataAsync<SheepGeneralCoefficientsLookUpEntity>("Sheep_GeneralCoefficients");
@@ -52,9 +54,11 @@ public class MongoDbSeeder(IMongoDatabase database)
         await SeedCollectionAsync<ManureManagementYardsLookUpEntity>("ManureManagement_Yards.json", "ManureManagement_Yards");
         await SeedCollectionAsync<CH4_B0LookUpEntity>("MethaneB0.json", "MethaneB0");
         await SeedCollectionAsync<MinorLivestockManureSpreadingLookUpEntity>("MinorLivestockManureSpreading.json", "MinorLivestockManureSpreading");
+        await SeedCollectionAsync<MitigationConflictsLookUpEntity>("MitigationConflicts.json", "MitigationConflicts");
         await SeedCollectionAsync<OrganicMatterSpreadingLookUpEntity>("OrganicMatterSpreading.json", "OrganicMatterSpreading");
         await SeedCollectionAsync<OutdoorExcretionLookUpEntity>("OutdoorExcretion.json", "OutdoorExcretion");
         await SeedCollectionAsync<PigManureSpreadingLookUpEntity>("PigManureSpreading.json", "PigManureSpreading");
+        await SeedCollectionAsync<PhysicalLookUpEntity>("Physical.json", "Physical");
         await SeedCollectionAsync<PoultryManureSpreadingLookUpEntity>("PoultryManureSpreading.json", "PoultryManureSpreading");
         await SeedCollectionAsync<ResidueMitigationLookUpEntity>("ResidueMitigation.json", "ResidueMitigation");
         await SeedCollectionAsync<SheepGeneralCoefficientsLookUpEntity>("Sheep_GeneralCoefficients.json", "Sheep_GeneralCoefficients");

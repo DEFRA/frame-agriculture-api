@@ -26,6 +26,12 @@ public static class Units
 
     public static Unit Kilogram_NH3_N { get; } = new(PhysicalUnits.Kilogram, ChemicalUnits.NH3_N);
 
+    /// <summary>
+    /// Kilograms of NH3-N per hectare.
+    /// </summary>
+    public static Unit Kilogram_NH3_N_PerHectare { get; } = new(
+        PhysicalUnits.KilogramPerHectare, ChemicalUnits.NH3_N);
+
     public static Unit Kilogram_N2O_N_PerKilogram_N { get; } = new(
         PhysicalUnits.KilogramPerKilogram, ChemicalUnits.N2O_N_Per_N);
 

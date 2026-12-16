@@ -42,6 +42,8 @@
     "Mult",
     "AEIA",
     "runoff",
-    "annualisation"
+    "annualisation",
+    "Subtractor",
+    "urease"
   ]
 }

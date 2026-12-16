@@ -15,10 +15,10 @@ namespace FrameAgricultureApi.Controllers
     [ApiController]
     public class CoverCropsController : ControllerBase
     {
-        private readonly CoverCrops _coverCrops;
+        private readonly CoverCropsComponent _coverCrops;
         private readonly CoverCropInputLookup _coverCropInputLookup;
 
-        public CoverCropsController(CoverCrops coverCrops, CoverCropInputLookup coverCropInputLookup)
+        public CoverCropsController(CoverCropsComponent coverCrops, CoverCropInputLookup coverCropInputLookup)
         {
             _coverCrops = coverCrops;
             _coverCropInputLookup = coverCropInputLookup;

@@ -22,7 +22,7 @@ public class BaseEmissions
     /// <summary>
     /// Indirect N2O-N (leached), measured as nitrogen in kilograms per hectare.
     /// </summary>
-    public BaseEmission Indirect_N2O_N_Leached { get; set; } = new()
+    public BaseEmission IndirectLeaching_N2O_N { get; set; } = new()
     {
         SummarisePollutantType = SummarisePollutantType.N2O,
         SummarisePathwayType = SummarisePathwayType.IndirectLeaching,
@@ -32,7 +32,7 @@ public class BaseEmissions
     /// <summary>
     /// Indirect N2O-N (Redeposition), measured as nitrogen in kilograms per hectare.
     /// </summary>
-    public BaseEmission Indirect_N2O_N_Redeposition { get; set; } = new()
+    public BaseEmission IndirectRedeposition_N2O_N { get; set; } = new()
     {
         SummarisePollutantType = SummarisePollutantType.N2O,
         SummarisePathwayType = SummarisePathwayType.IndirectDeposition,
@@ -42,7 +42,7 @@ public class BaseEmissions
     /// <summary>
     /// Direct NO3-N (leached), measured as nitrogen in kilograms per hectare.
     /// </summary>
-    public BaseEmission Mitigated_NO3_N_Leached { get; set; } = new()
+    public BaseEmission MitigatedDirect_NO3_N { get; set; } = new()
     {
         SummarisePollutantType = SummarisePollutantType.NO3,
         SummarisePathwayType = SummarisePathwayType.Direct,
@@ -92,9 +92,9 @@ public class BaseEmissions
     protected IEnumerable<BaseEmission> GetCoreEmissions()
     {
         yield return Direct_N2O_N;
-        yield return Indirect_N2O_N_Leached;
-        yield return Indirect_N2O_N_Redeposition;
-        yield return Mitigated_NO3_N_Leached;
+        yield return IndirectLeaching_N2O_N;
+        yield return IndirectRedeposition_N2O_N;
+        yield return MitigatedDirect_NO3_N;
         yield return Direct_NO_N;
         yield return Direct_N2_N;
     }
