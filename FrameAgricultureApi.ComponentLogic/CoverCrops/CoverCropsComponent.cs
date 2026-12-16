@@ -21,10 +21,11 @@ public class CoverCropsComponent
 
         myEmissions.N.Value = N_Return;
         myEmissions.Direct_N2O_N.Value = direct_N2O_N;
-        myEmissions.MitigatedDirect_NO3_N.Value = direct_NO3_N_Leached;
-        myEmissions.IndirectLeaching_N2O_N.Value = CoverCropEquations.IndirectLeaching_N2O_N(direct_NO3_N_Leached, factors.IpccEf5);
         myEmissions.Direct_NO_N.Value = direct_NO_N;
         myEmissions.Direct_N2_N.Value = CoverCropEquations.Direct_N2_N(direct_N2O_N, factors.N2_N_ratio);
+        myEmissions.Unmitigated_NO3_N_Leached.Value = coverCropRequest.CoverCropEmissionFactors.FracLeach * coverCropRequest.CoverCropInputs.N_Return;
+        myEmissions.MitigatedDirect_NO3_N.Value = myEmissions.Unmitigated_NO3_N_Leached.Value * (1 - coverCropRequest.CoverCropMitigationFactors.FracLeachReduction);
+        myEmissions.IndirectLeaching_N2O_N.Value = myEmissions.MitigatedDirect_NO3_N.Value * coverCropRequest.CoverCropEmissionFactors.IpccEf5;
         myEmissions.IndirectRedeposition_N2O_N.Value = CoverCropEquations.IndirectRedeposition_N2O_N(direct_NO_N, factors.IpccEf4);
 
         return myEmissions;

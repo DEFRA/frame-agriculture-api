@@ -1,5 +1,4 @@
 using FrameAgricultureApi.ComponentLogic.CoverCropComponent;
-using FrameAgricultureApi.Core.Outputs;
 
 namespace FrameAgricultureApi.Test.ComponentTests;
 
@@ -9,22 +8,8 @@ namespace FrameAgricultureApi.Test.ComponentTests;
 /// </summary>
 public class CoverCropTests
 {
-    // Cell, output property and expected value. Decimal values omit Excel's binary rounding artefacts.
-    public static TheoryData<string, string, decimal> WorkbookOutputs => new()
-    {
-        { "D20", nameof(CoverCropEmissions.N), 77m },
-        { "D22", nameof(CoverCropEmissions.Direct_N2O_N), 0.77m },
-        { "D24", nameof(CoverCropEmissions.Direct_NO_N), 0.308m },
-        { "D26", nameof(CoverCropEmissions.Direct_N2_N), 2.31m },
-        { "D29", nameof(CoverCropEmissions.Unmitigated_NO3_N_Leached), 23.1m },
-        { "D30", nameof(CoverCropEmissions.MitigatedDirect_NO3_N), 12.705m },
-        { "D32", nameof(CoverCropEmissions.IndirectLeaching_N2O_N), 0.0952875m },
-        { "D34", nameof(CoverCropEmissions.IndirectRedeposition_N2O_N), 0.004312m },
-    };
-
-    [Theory]
-    [MemberData(nameof(WorkbookOutputs))]
-    public void CoverCropEmissions_MatchesWorkbookOutput(string cell, string outputProperty, decimal expected)
+    [Fact]
+    public void CoverCropEmissions_MatchesExpectedOutput()
     {
         var request = new CoverCropRequest
         {
@@ -48,20 +33,14 @@ public class CoverCropTests
         };
 
         var emissions = new CoverCropsComponent().CoverCropEmissions(request);
-        var actual = outputProperty switch
-        {
-            nameof(CoverCropEmissions.N) => emissions.N.Value,
-            nameof(CoverCropEmissions.Direct_N2O_N) => emissions.Direct_N2O_N.Value,
-            nameof(CoverCropEmissions.Direct_NO_N) => emissions.Direct_NO_N.Value,
-            nameof(CoverCropEmissions.Direct_N2_N) => emissions.Direct_N2_N.Value,
-            nameof(CoverCropEmissions.Unmitigated_NO3_N_Leached) => emissions.Unmitigated_NO3_N_Leached.Value,
-            nameof(CoverCropEmissions.MitigatedDirect_NO3_N) => emissions.MitigatedDirect_NO3_N.Value,
-            nameof(CoverCropEmissions.IndirectLeaching_N2O_N) => emissions.IndirectLeaching_N2O_N.Value,
-            nameof(CoverCropEmissions.IndirectRedeposition_N2O_N) => emissions.IndirectRedeposition_N2O_N.Value,
-            _ => throw new ArgumentOutOfRangeException(nameof(outputProperty), outputProperty, "Unknown workbook output.")
-        };
 
-        Assert.True(expected == actual,
-            $"CoverCrop_EmissionsFromN_return!{cell} ({outputProperty}): expected {expected}, actual {actual}.");
+        Assert.Equal(77m, emissions.N.Value);
+        Assert.Equal(0.77m, emissions.Direct_N2O_N.Value);
+        Assert.Equal(0.308m, emissions.Direct_NO_N.Value);
+        Assert.Equal(2.31m, emissions.Direct_N2_N.Value);
+        Assert.Equal(23.1m, emissions.Unmitigated_NO3_N_Leached.Value);
+        Assert.Equal(12.705m, emissions.MitigatedDirect_NO3_N.Value);
+        Assert.Equal(0.0952875m, emissions.IndirectLeaching_N2O_N.Value);
+        Assert.Equal(0.004312m, emissions.IndirectRedeposition_N2O_N.Value);
     }
 }
