@@ -199,6 +199,9 @@ static void ConfigureMiddleware(WebApplication app)
 [ExcludeFromCodeCoverage]
 static void ConfigureEndpoints(WebApplication app)
 {
+    app.MapGet("/", () => Results.Redirect("/documentation"))
+        .ExcludeFromDescription();
+
     app.MapOpenApi();
     app.MapScalarApiReference(options => options
         .WithTitle("Frame Agriculture API")
