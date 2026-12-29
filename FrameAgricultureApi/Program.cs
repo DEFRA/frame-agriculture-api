@@ -1,4 +1,5 @@
 using FrameAgricultureApi.Config;
+using FrameAgricultureApi.Middleware;
 using FrameAgricultureApi.Infrastructure;
 using FrameAgricultureApi.Core.Lookups;
 using FrameAgricultureApi.Infrastructure.Lookups;
@@ -184,6 +185,7 @@ static void ConfigureMongo(IServiceCollection services, IConfiguration configura
 static void ConfigureMiddleware(WebApplication app)
 {
     app.UseSerilogRequestLogging();
+    app.UseMiddleware<SecurityHeadersMiddleware>();
 
     app.UseStatusCodePages();
     if (!app.Environment.IsDevelopment())
